@@ -137,6 +137,12 @@
 /* "pkh-fit" windows (SimpleWindow classes): never taller than the screen; the content fills the window and its list scrolls (bar on the right), taking the extra room on resize. Each window's own rules say which part is the list; header, form and buttons stay put. */
 .pkh-window.pkh-fit .window-content { display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - 90px); }
 .pkh-window.pkh-fit .window-content > * { flex: 1 1 auto; min-height: 0; }
+/* Made smaller with the resize handle, every one of these windows scrolls instead of cutting its content off. The content fills the
+   window; where a window names its middle part (.pkh-win-body, or its own list below), that part scrolls and the rows above it and the
+   buttons under it stay put; otherwise (or once the window is smaller than those rows) the whole content scrolls — one scroll bar. */
+.pkh-window .window-content { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pkh-window .window-content > :only-child { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }   /* (a window with its own footer beside its content, as the settings window, keeps its own rules) */
+.pkh-window .pkh-win-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .pkh-pick-hint { font-size: 0.8rem; color: var(--color-text-subtle, #777); margin: 6px 0; }
 .pkh-seat-row, .pkh-editor-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .pkh-seat-row span { flex: 0 0 130px; }
@@ -144,6 +150,8 @@
 .pkh-editor-row em { font-size: 0.75rem; opacity: 0.7; }
 .pkh-seat-buttons { display: flex; gap: 8px; margin-top: 10px; }
 .pkh-seat-buttons button, .pkh-editors .pkh-save { flex: 1; }
+/* a long label (or translation) wraps inside the button: the button grows instead of the text spilling out */
+.pkh-window .pkh-seat-buttons button { height: auto; min-height: var(--button-size, 32px); white-space: normal; line-height: 1.2; padding-block: 4px; word-break: keep-all; }
 /* 퀵슬롯 편집 권한 (slots.mjs openEditorsDialog): the owners' rows scroll, the save button stays */
 .pkh-fit .pkh-editors { display: flex; flex-direction: column; }
 .pkh-fit .pkh-editors > * { flex: none; }
@@ -173,6 +181,20 @@
 #pkh-portraits.idle-dim .pkh-portrait.away { filter: none; opacity: 1; }
 #pkh-portraits .pkh-portrait.away .pkh-portrait-frame img { filter: grayscale(0.85) brightness(0.55); }
 
+/* Rutz's PF2e Days: one "today" line under the picture ("수리 중 · 6분"). A small dark pill like the name's, so it reads over any map.
+   On a narrow card it may stick out a little on both sides (the cards keep 16px+ from the screen edge); past that a long label is cut, the time left stays. */
+#pkh-portraits .pkh-days {
+  align-self: center; display: flex; align-items: center; gap: 3px; max-width: calc(100% + 24px); box-sizing: border-box;
+  padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+  font-size: 0.7rem; font-weight: 600; line-height: 1.3; color: #f1e8d2; text-shadow: 0 0 3px #000;
+  background: rgba(8, 6, 4, 0.76); border: 1px solid rgba(201, 162, 39, 0.5);
+}
+#pkh-portraits .pkh-days[hidden] { display: none; }
+#pkh-portraits .pkh-days .tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#pkh-portraits .pkh-days .left { flex: none; font-size: 0.95em; font-weight: 400; color: #d9cfb6; }
+#pkh-portraits .pkh-days > i, #pkh-portraits .pkh-days > .ic { flex: none; color: var(--pkh-gold-soft); font-size: 0.9em; }
+#pkh-portraits .pkh-days > img { flex: none; width: 1.1em; height: 1.1em; object-fit: contain; border: none; margin: 0; }
+
 /* Other systems: several bars (HP + SAN …), small badges, drop targets (systems.mjs adapters) */
 #pkh-portraits .pkh-portrait-hp + .pkh-portrait-hp { margin-top: -1px; height: 0.8rem; }
 #pkh-portraits .pkh-portrait-hp .num em { font-style: normal; font-weight: 400; opacity: 0.85; margin-right: 4px; font-size: 0.62rem; }
@@ -190,32 +212,32 @@
 #pkh-portraits .pkh-portrait.drop-over .pkh-portrait-frame { outline: 3px solid #ffd678; box-shadow: 0 0 18px rgba(255, 214, 120, 0.7); filter: none !important; }
 
 /* Portrait manager: each player's characters as pictures, the assigned one lit */
-.pkh-pm .pkh-pm-room { margin: 6px 0 2px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(88, 101, 242, 0.35); }
+.pkh-pm .pkh-pm-room { margin: 6px 0 2px; padding: 6px 8px; border-radius: 6px; font-size: calc(var(--font-size-16, 16px) * 0.78125); background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(88, 101, 242, 0.35); }
 .pkh-pm-list { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; padding-right: 2px; }
 .pkh-pm-user { padding: 6px 8px 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.12); }
 .pkh-pm-user:not(.here) { opacity: 0.72; }
-.pkh-pm-who { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 13px; }
+.pkh-pm-who { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: var(--font-size-13, 13px); }
 .pkh-pm-who .grow { flex: 1; }
 .pkh-pm-who .dot { width: 9px; height: 9px; border-radius: 50%; background: #6b6b74; flex: none; }
 .pkh-pm-user.here .pkh-pm-who .dot { background: #3ba55d; box-shadow: 0 0 6px rgba(59, 165, 93, 0.8); }
-.pkh-pm-small { flex: none; width: 26px; height: 24px; min-height: 0; padding: 0; margin: 0; font-size: 12px; line-height: 1; }
+.pkh-pm-small { flex: none; width: 26px; height: 24px; min-height: 0; padding: 0; margin: 0; font-size: var(--font-size-12, 12px); line-height: 1; }
 .pkh-pm-chars { display: flex; flex-wrap: wrap; gap: 6px; }
 .pkh-pm-rest { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.12); }
 .pkh-pm-rest[hidden] { display: none; }
 .pkh-pm-char { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 76px; height: auto; min-height: 0; margin: 0; padding: 4px;
   border: 2px solid transparent; border-radius: 8px; background: rgba(0, 0, 0, 0.2); cursor: pointer; }
 .pkh-pm-char img, .pkh-pm-char video { width: 64px; height: 64px; object-fit: cover; object-position: top; border-radius: 6px; border: none; }
-.pkh-pm-char span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; text-align: center; }
+.pkh-pm-char span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-11, 11px); text-align: center; }
 .pkh-pm-char:hover { border-color: rgba(255, 255, 255, 0.35); }
 .pkh-pm-char.on { border-color: #e0b75a; background: rgba(224, 183, 90, 0.18); }
-.pkh-pm-none { font-size: 12px; opacity: 0.7; }
+.pkh-pm-none { font-size: var(--font-size-12, 12px); opacity: 0.7; }
 .pkh-pm-gm { display: flex; flex-direction: column; gap: 8px; }
 /* the players' list takes the room (scrolls); the switches above and the GM / layout parts below stay */
 #pf2e-kr-hud-portrait-manager .pkh-pm { display: flex; flex-direction: column; overflow-y: auto; }   /* a very short window: the whole content scrolls */
 #pf2e-kr-hud-portrait-manager .pkh-pm > * { flex: none; }
-#pf2e-kr-hud-portrait-manager .pkh-pm > .pkh-pm-list { flex: 1 1 auto; min-height: 96px; max-height: none; }   /* the list never shrinks to nothing */
+#pf2e-kr-hud-portrait-manager .pkh-pm > .pkh-pm-list { max-height: none; overflow: visible; }   /* the window scrolls as one: no second bar in the list */
 .pkh-pm-user.gm.drop-over { border-color: #e0b75a; background: rgba(224, 183, 90, 0.12); }
-.pkh-pm-old { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; opacity: 0.85; }
+.pkh-pm-old { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--font-size-12, 12px); opacity: 0.85; }
 .pkh-pm-old button { flex: none; width: auto; margin: 0 0 0 auto; padding: 0 10px; }
 
 /* Faces window: portrait framing block; the body scrolls, Save stays in view */
@@ -245,3 +267,9 @@
 .pkh-frame-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pkh-frame-row button { flex: none; width: auto; margin: 0; padding: 0 10px; }
 .pkh-frame-ctl .pkh-pick-hint { margin: 2px 0 0; }
+/* ---------------- (20261216) small windows: the sheet keeps the room its parts need and the window scrolls (parts were cut away with no scrollbar) ---------------- */
+/* a window that can be resized had no smallest size: it could be shrunk to its title bar. Its sheet scrolls inside from this size on. */
+.application.pkh-window:where(:has(> .window-resize-handle):not(.minimized)) { min-width: 280px; min-height: 200px; }
+.application.pkh-window:where(:has(> .window-content > :is(.pkh-picker, .pkh-xp-ex)):not(.minimized)) { min-height: 126px; }   /* short by nature */
+.application.pkh-window:where(:has(> .window-content > .pkh-slot-text-edit):not(.minimized)) { min-width: 300px; min-height: 150px; }
+.application.pkh-window:where(:has(> .window-content > .pkh-request):not(.minimized)) { min-width: 380px; }

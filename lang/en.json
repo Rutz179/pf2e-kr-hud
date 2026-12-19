@@ -496,6 +496,10 @@
           "off": "Don't gather — the export button, one journal each time"
         }
       },
+      "chatFold": {
+        "Name": "Fold repeated action cards",
+        "Hint": "In combat, the same character's next use of an action shows as one line (click to open)."
+      },
       "chatEdit": {
         "Name": "Edit sent chat lines",
         "Hint": "Right-click a sent line → Edit message (GMs: anyone's)."
@@ -567,7 +571,13 @@
       "TypingOne": "{names} is typing…",
       "TypingSome": "{names} are typing…",
       "TestName": "Test",
-      "TestResult": "If “Test is typing…” shows above the chat input for 4 seconds, the display side works."
+      "TestResult": "If “Test is typing…” shows above the chat input for 4 seconds, the display side works.",
+      "Fold": {
+        "Count": "×{n} this combat",
+        "Open": "Show the card",
+        "Close": "Fold",
+        "Apply": "Apply effect"
+      }
     },
     "Sustain": {
       "EffectName": "Sustain: {spell}",
@@ -1286,7 +1296,8 @@
         "SeatsHint": "Left empty, the players' <b>assigned characters</b> take the seats in user-list order.",
         "Layout": "Layout",
         "LockLayout": "Lock layout",
-        "EditLayout": "Edit layout (drag · wheel to resize)",
+        "EditLayout": "Edit layout",
+        "EditLayoutTip": "Drag to move · mouse wheel to resize",
         "Reset": "Default positions",
         "AllAuto": "All seats automatic"
       },
@@ -1298,7 +1309,14 @@
       "Away": "Away",
       "AwayTip": "Click: away (speaking or a key press clears it)",
       "FocusTip": "Click: go to this character (GM Ctrl+click: everyone's view)",
-      "NoToken": "{name}: no token you can see on this scene."
+      "NoToken": "{name}: no token you can see on this scene.",
+      "Days": {
+        "Min": "{n} min",
+        "Hour": "{h} h",
+        "HourMin": "{h} h {m} min",
+        "Day": "{d} d",
+        "DayHour": "{d} d {h} h"
+      }
     },
     "Faces": {
       "NoPicker": "You can't open the file picker. Paste the image path instead.",
@@ -1798,8 +1816,13 @@
         "NoActor": "None of your characters can roll here.",
         "NoSkill": "{name} has no such check.",
         "NoGm": "No GM is connected to record it.",
-        "RerollNoGm": "A GM must be online for the reroll to take effect."
-      }
+        "RerollNoGm": "A GM must be online for the reroll to take effect.",
+        "RerollDone": "Already rerolled.",
+        "NoHeroPoint": "No Hero Points left.",
+        "RerollFortune": "This roll can't be rerolled."
+      },
+      "Reroll": "Reroll with a Hero Point",
+      "First": "First roll"
     },
     "Recall": {
       "Title": "Answer recall",
@@ -1892,6 +1915,10 @@
         "Apply": "Damage",
         "Heal": "Heal"
       }
+    },
+    "BrowserKr": {
+      "Packs": "PF2e-KR is off: the Compendium Browser shows the English packs again.",
+      "Folders": "Removed {n} empty folders PF2e-KR left behind."
     }
   }
 }

@@ -239,7 +239,12 @@ function clockSkeleton() {
         return `<button type="button" data-adv="${s}" class="${s < 0 ? "back" : "fwd"}" data-tooltip="${t(s < 0 ? "Clock.Back" : "Clock.Forward", { amount })}">${s < 0 ? "−" : "+"}${amount}</button>`;
       }).join("")}</div>`
     : "";
-  return `<div class="main"><span class="emoji"></span><span class="date"><span class="year"></span><span class="day"></span></span><b class="time"></b></div>${steps}`;
+  return `<div class="main"><span class="emoji"></span><span class="date"><span class="year"></span><span class="day"></span></span><span class="wx" hidden><i></i><span class="deg"></span></span><b class="time"></b></div>${steps}`;
+}
+
+/** (20261217) Today's weather from Rutz's Days ({ icon, band, bandName, deg, tip }), or null: no Days, an older one, no weather today. */
+function daysWeather() {
+  try { const w = game.rutzDays?.weather?.brief?.(); return w && typeof w.icon === "string" && w.icon ? w : null; } catch { return null; }
 }
 
 function updateClockText(clock) {
@@ -249,8 +254,19 @@ function updateClockText(clock) {
   set(".year", c.year);
   set(".day", c.day);
   set(".time", c.time);
+  // today's weather and temperature, small before the time (its icon; the day's high, or the band's name when there are no numbers)
+  const w = daysWeather(), wx = clock.querySelector(".wx");
+  if (wx) {
+    wx.hidden = !w;
+    if (w) {
+      const icon = wx.querySelector("i"), cls = `fa-solid ${w.icon}`;
+      if (icon && icon.className !== cls) icon.className = cls;
+      set(".wx .deg", String(w.deg || w.bandName || ""));
+      wx.dataset.band = String(w.band || "normal");
+    }
+  }
   const main = clock.querySelector(".main");
-  if (main) main.dataset.tooltip = `${esc(c.month)} · ${esc(c.phase)}${game.user.isGM ? `<br><small>${t("Clock.GmHint")}</small>` : ""}`;
+  if (main) main.dataset.tooltip = `${esc(c.month)} · ${esc(c.phase)}${w?.tip ? `<br>${esc(w.tip)}` : ""}${game.user.isGM ? `<br><small>${t("Clock.GmHint")}</small>` : ""}`;
 }
 
 function mountClock() {
@@ -504,6 +520,7 @@ export function openRollRequest({ actor = null } = {}) {
     : `<p class="hint">${t("Request.PickHint")}</p>`;
   const html = `<div class="pkh-request small">
     <div class="pkh-req-tabs"><button type="button" data-tab="save" class="on">${t("Request.Tab.Saves")}</button><button type="button" data-tab="skill">${t("Request.Tab.Skills")}</button><button type="button" data-tab="lore">${t("Request.Tab.Lore")}</button></div>
+    <div class="pkh-win-body">
     <div class="pkh-req-row"><select name="pick" aria-label="${t("Request.PickAria")}">${optionList()}</select><button type="button" data-act="add" class="primary"><i class="fa-solid fa-plus"></i> ${t("Request.Add")}</button></div>
     <div class="pkh-req-lore" hidden><label>${t("Request.LoreName")}<input type="text" name="loreName" maxlength="120" placeholder="${t("Request.LorePlaceholder")}"></label><p class="hint">${t("Request.LoreHint")}</p></div>
     <div class="pkh-req-picks">${rowsHtml()}</div>
@@ -513,6 +530,7 @@ export function openRollRequest({ actor = null } = {}) {
       <button type="button" data-act="lvdc" title="${t("Request.LevelDc")}"><i class="fa-solid fa-arrow-left"></i></button></div>
     ${REQUEST_EXTRAS ? `<div class="pkh-req-row"><label><input type="checkbox" name="secret"> ${t("Request.SecretLabel")}</label>
       <input type="text" name="note" placeholder="${t("Request.Note")}" style="flex:1"></div>` : ""}
+    </div>
     <div class="pkh-req-row">${REQUEST_EXTRAS ? `<input type="text" name="mname" placeholder="${t("Request.MacroName")}" style="flex:1">` : ""}
       <span class="pkh-req-target" data-tooltip="${esc(t("Request.ToTip"))}"><i class="fa-solid fa-bullseye"></i> <span>${esc(targetText(requestTargets()))}</span></span>
       <button type="button" data-act="macro" title="${t("Request.SaveMacro")}"><i class="fa-solid fa-scroll"></i></button>
@@ -1044,6 +1062,8 @@ export function initGmTools() {
   mountClock();
   mountDice();
   Hooks.on("renderChatLog", () => { mountClock(); mountDice(); });
+  // (20261217) Days set today's weather, or came up after this: the clock's weather follows
+  for (const hook of ["rutzDaysWeather", "rutzDaysReady"]) Hooks.on(hook, () => { const c = document.getElementById("pkh-clock"); if (c) updateClockText(c); });
   Hooks.on("changeSidebarTab", () => setTimeout(() => { mountClock(); placeDice(); }, 50));
   Hooks.on("collapseSidebar", () => setTimeout(placeDice, 300));
   window.addEventListener("resize", () => placeDice());

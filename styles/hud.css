@@ -402,6 +402,12 @@ body.pkh-gm #pkh-clock .main { cursor: pointer; }
 #pkh-clock .date { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.05em; word-break: keep-all; overflow-wrap: break-word; }
 #pkh-clock .date .year { font-size: 0.8em; color: #a89b7c; letter-spacing: 0.02em; }
 #pkh-clock .date .day { font-size: 0.95em; color: #e2d7bb; }
+/* (20261217) today's weather from Rutz's Days: its icon and the temperature, small before the time (cold bands blue, hot ones orange) */
+#pkh-clock .wx { flex: none; display: inline-flex; align-items: center; gap: 0.3em; font-size: 0.82em; color: #cfc6ad; white-space: nowrap; }
+#pkh-clock .wx[hidden] { display: none; }
+#pkh-clock .wx i { font-size: 1.15em; }
+#pkh-clock .wx[data-band$="Cold"] { color: #9fcdfa; }
+#pkh-clock .wx[data-band$="Heat"] { color: #ffb783; }
 #pkh-clock .time { flex: none; font-size: 1.3em; color: #fff; letter-spacing: 0.02em; white-space: nowrap; }
 /* GM only: six time steps, back on the left, forward on the right */
 #pkh-clock .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
@@ -439,7 +445,7 @@ body.pkh-gm #pkh-clock .main { cursor: pointer; }
 #pkh-dice .pkh-dock-typing { position: absolute; left: 0; right: 0; bottom: calc(100% + 3px); height: 20px; padding: 0 8px;
   border-radius: 6px; background: rgba(15, 12, 9, 0.88);
   display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  font-size: 12px; font-style: italic; color: rgba(236, 230, 214, 0.85); text-shadow: 0 1px 2px #000; pointer-events: none; visibility: hidden; }
+  font-size: var(--font-size-12, 12px); font-style: italic; color: rgba(236, 230, 214, 0.85); text-shadow: 0 1px 2px #000; pointer-events: none; visibility: hidden; }
 #pkh-dice .pkh-dock-typing.active { visibility: visible; }
 #pkh-dice .pkh-dock-typing .dots { display: inline-flex; gap: 2px; }
 #pkh-dice .pkh-dock-typing .dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: pkh-typing-dot 1.2s infinite ease-in-out; }
@@ -765,7 +771,7 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 .pkh-request.small .pkh-req-dc select[name=lv] { flex: 0 1 auto; width: auto; min-width: 0; max-width: 9.5em; }
 .pkh-request.small .pkh-req-dc select[name=adj] { flex: 1 1 6.5em; min-width: 6.5em; }
 .pkh-req-tabs { display: flex; gap: 4px; margin-bottom: 4px; }
-.pkh-req-tabs button { flex: 1; height: 28px; border-radius: 6px 6px 0 0; opacity: 0.7; }
+.pkh-req-tabs button { flex: 1; height: 28px; border-radius: 6px 6px 0 0; opacity: 0.7; white-space: nowrap; min-width: fit-content; }   /* one line: a longer tab name takes a little more room instead of wrapping out of the 28px tab */
 .pkh-req-tabs button.on { opacity: 1; font-weight: 700; border-bottom-color: transparent; }
 .pkh-req-picks { max-height: 220px; overflow-y: auto; border: 1px solid var(--color-border-light-2, #8884); border-radius: 6px; padding: 3px 6px; }
 .pkh-req-pick { display: grid; grid-template-columns: minmax(0, 1fr) 74px auto 26px; align-items: center; gap: 6px; padding: 2px 0; border-bottom: 1px solid #8882; }
@@ -783,7 +789,12 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 #pf2e-kr-hud-roll-request .pkh-request > * { flex: none; }
 #pf2e-kr-hud-roll-request .pkh-request > .pkh-req-tabs, #pf2e-kr-hud-roll-request .pkh-request > .pkh-req-row { margin: 0; }
 #pf2e-kr-hud-roll-request .pkh-request > .pkh-req-lore { margin: 4px 0; }
-#pf2e-kr-hud-roll-request .pkh-request > .pkh-req-picks { flex: 1 1 auto; min-height: 0; max-height: none; }
+/* the tabs stay on top and the send row under; what is between scrolls as one when the window is made smaller */
+#pf2e-kr-hud-roll-request .pkh-request > .pkh-win-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
+#pf2e-kr-hud-roll-request .pkh-win-body > * { flex: none; }
+#pf2e-kr-hud-roll-request .pkh-win-body > .pkh-req-row { margin: 0; }
+#pf2e-kr-hud-roll-request .pkh-win-body > .pkh-req-lore { margin: 4px 0; }
+#pf2e-kr-hud-roll-request .pkh-win-body > .pkh-req-picks { max-height: none; overflow: visible; }
 
 /* many effects never stretch the quick slots */
 /* The zone takes the quick slots' width and adds none (contain: inline-size). Icons start at its left edge; with more, the row grows wider than the slots, centred, up to --pkh-effects-max, then wraps (wrap-reverse keeps the first row next to the HP bar, new rows above). */
@@ -799,6 +810,8 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 
 /* ---- Contingency (window + cards) ---- */
 .pkh-cont { display: flex; flex-direction: column; gap: 0.6rem; }
+.pkh-cont > .pkh-win-body { display: flex; flex-direction: column; gap: 0.6rem; padding-right: 2px; }   /* scrolls when the window is made smaller; the buttons stay */
+.pkh-cont > .pkh-win-body > * { flex: none; }
 .pkh-cont .lead { margin: 0; }
 .pkh-cont section { border: 1px solid rgba(201, 162, 39, 0.35); border-radius: 8px; padding: 0.5rem 0.6rem; }
 .pkh-cont section h4 { margin: 0 0 0.4rem; font-size: 0.85rem; border: none; }
@@ -813,11 +826,9 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 .pkh-cont-preview { margin: 0; padding: 0.45rem 0.6rem; border-radius: 6px; background: rgba(0, 0, 0, 0.25); font-size: 0.85rem; }
 .pkh-cont footer { display: flex; justify-content: flex-end; gap: 0.5rem; }
 .pkh-cont footer button { flex: 0 0 auto; width: auto; padding: 0 0.9rem; }
-/* in its window: the trigger rules (step 2) scroll and take the room; the rest and the footer stay */
+/* in its window: the steps scroll as one when the window is made smaller (no second bar in the rules); the footer stays */
 .pkh-w-cont .pkh-cont > * { flex: none; }
-.pkh-w-cont .pkh-cont > section:has(.pkh-cont-rules) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.pkh-w-cont .pkh-cont > section:has(.pkh-cont-rules) > * { flex: none; }
-.pkh-w-cont .pkh-cont > section:has(.pkh-cont-rules) > .pkh-cont-rules { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.pkh-w-cont .pkh-cont > .pkh-win-body { flex: 1 1 auto; min-height: 0; }
 .pkh-cont-card header { font-weight: 700; margin-bottom: 0.3rem; }
 .pkh-cont-card .warn { color: #b5651d; font-size: 0.8rem; }
 .pkh-cont-card.fired header { color: #c9a227; }
@@ -884,7 +895,9 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 .pkh-slot.pkh-off .txt-label { filter: grayscale(1) brightness(0.55); }
 
 /* the 글자로 표시 dialog: live preview tile, the word, colour swatches */
-.pkh-slot-text-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pkh-slot-text-edit { display: flex; flex-direction: column; gap: 10px; }
+.pkh-slot-text-edit > .pkh-win-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pkh-slot-text-edit > .pkh-seat-buttons { flex: none; }
 .pkh-slot-text-edit .preview { --pkh-slot: 56px; flex: none; pointer-events: none; }
 .pkh-slot-text-edit .fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .pkh-slot-text-edit .swatches { display: flex; align-items: center; gap: 5px; }
@@ -894,7 +907,7 @@ body.pkh-own-distance #token-hover-distance { display: none !important; }
 }
 .pkh-slot-text-edit .sw.on { box-shadow: 0 0 0 2px #c9a227; }
 .pkh-slot-text-edit input[type="color"] { flex: none; width: 28px; height: 24px; padding: 0; border: none; background: none; cursor: pointer; }
-.pkh-slot-text-edit .pkh-seat-buttons { flex-basis: 100%; margin-top: 0; }
+.pkh-slot-text-edit .pkh-seat-buttons { margin-top: 0; }
 .pkh-reaction .rx-row.reserved .done { color: #c9a227; font-weight: 600; }
 .pkh-reaction.reserve i { color: #c9a227; }
 

@@ -259,7 +259,7 @@ export function openContingency(actor) {
     return `<p class="pkh-cont-preview"><i class="fa-solid fa-code-branch"></i> ${esc(triggerText(state.rules))} → <b>${esc(cur?.spell.name ?? "?")}</b>${cur && state.castRank && !cur.spell.isCantrip ? ` (${t("Contingency.RankN", { n: state.castRank })})` : ""} ${t("Contingency.OnSelf")}</p>`;
   };
 
-  const html = () => `<div class="pkh-cont">
+  const html = () => `<div class="pkh-cont"><div class="pkh-win-body">
     <p class="lead">${t("Contingency.Lead", { name: esc(actor.name) })}</p>
     <section><h4>1. ${t("Contingency.Step1")}</h4>
       <div class="row"><select name="rank">${rankChoices().map(r => `<option value="${r}" ${r === state.rank ? "selected" : ""}>${t("Contingency.RankN", { n: r })}</option>`).join("")}</select>
@@ -271,6 +271,7 @@ export function openContingency(actor) {
       <p class="hint">${t("Contingency.RuleHint")}</p></section>
     <section><h4>3. ${t("Contingency.Step3")}</h4><div class="row spell">${spellHtml()}</div></section>
     ${previewHtml()}
+    </div>
     <footer><button type="button" data-act="skip">${t("Contingency.Skip")}</button>
       <button type="button" data-act="go" class="primary"><i class="fa-solid fa-hourglass-half"></i> ${t("Contingency.Go")}</button></footer>
   </div>`;

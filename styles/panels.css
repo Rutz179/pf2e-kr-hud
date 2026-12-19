@@ -16,7 +16,7 @@
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
   color: #f1f1f8;
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13px;
+  font-size: var(--font-size-13, 13px);
 
   backdrop-filter: blur(6px);
   overflow: hidden;
@@ -57,7 +57,7 @@
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.35);
   color: inherit;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   cursor: pointer;
 }
 .pkh-floating-panel .panel-btn:hover {
@@ -76,7 +76,7 @@
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -85,7 +85,7 @@
 .pkh-floating-panel .panel-body h4:first-child { margin-top: 0; }
 .pkh-floating-panel .panel-body .hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   opacity: 0.6;
 }
 .pkh-floating-panel .scene-chip.active {
@@ -141,7 +141,7 @@
   gap: 5px;
 
   margin-bottom: 3px;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   opacity: 0.72;
 }
 .pkh-side-panel .whisper-meta strong {
@@ -149,17 +149,17 @@
   opacity: 1;
 }
 .pkh-side-panel .whisper-meta .arrow {
-  font-size: 9px;
+  font-size: calc(var(--font-size-16, 16px) * 0.5625);
   opacity: 0.6;
 }
 .pkh-side-panel .whisper-meta time {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--font-size-10, 10px);
   opacity: 0.7;
 }
 .pkh-side-panel .whisper-text {
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13px;
+  font-size: var(--font-size-13, 13px);
   line-height: 1.55;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -177,13 +177,13 @@
   color: inherit;
 
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13px;
+  font-size: var(--font-size-13, 13px);
 }
 /* 노트 */
 
 .pkh-side-panel .notes-status {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   opacity: 0.55;
 }
 .pkh-side-panel .notes-text {
@@ -199,7 +199,7 @@
   color: inherit;
 
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.84375);
   line-height: 1.65;
 }
 /* 귓속말 탭 */
@@ -225,7 +225,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   color: inherit;
-  font-size: 11.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.71875);
   line-height: 1.6;
   cursor: pointer;
 }
@@ -274,20 +274,20 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 3px;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   opacity: 0.7;
 }
 .pkh-side-panel .note-meta time {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--font-size-10, 10px);
 }
 .pkh-side-panel .note-meta .edited {
-  font-size: 10px;
+  font-size: var(--font-size-10, 10px);
   font-style: italic;
 }
 .pkh-side-panel .note-text {
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.84375);
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: keep-all;
@@ -311,11 +311,11 @@
   color: inherit;
 
   font-family: var(--pkh-chat-font, var(--font-primary));
-  font-size: 13px;
+  font-size: var(--font-size-13, 13px);
   line-height: 1.55;
 }
 .pkh-side-panel .note-status {
-  font-size: 10.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.65625);
   opacity: 0.5;
   min-height: 13px;
 }
@@ -337,18 +337,18 @@
 
 /* 전투 경험치 (xp.mjs): the GM's panel, the award window, its chat card, "+5 XP" */
 
-.pkh-xp { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.pkh-xp { display: flex; flex-direction: column; gap: 8px; font-size: var(--font-size-13, 13px); }
 .pkh-xp-empty { margin: 2px 0; opacity: 0.75; }
 .pkh-xp input[type="number"] { width: 58px; flex: none; height: 24px; text-align: center; }
 .pkh-xp button { min-height: 0; margin: 0; line-height: normal; }
 
 .pkh-xp-cap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .pkh-xp-cap label { display: flex; align-items: center; gap: 5px; margin: 0; }
-.pkh-xp-cap button { width: auto; flex: none; height: 24px; padding: 0 8px; font-size: 11px; }
-.pkh-xp-cap .threat { font-size: 11px; opacity: 0.7; }
+.pkh-xp-cap button { width: auto; flex: none; height: 24px; padding: 0 8px; font-size: var(--font-size-11, 11px); }
+.pkh-xp-cap .threat { font-size: var(--font-size-11, 11px); opacity: 0.7; }
 
 /* granted / cap: a reference line, not a limit (over is shown, never cut) */
-.pkh-xp-meter { display: flex; align-items: center; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.pkh-xp-meter { display: flex; align-items: center; gap: 8px; font-size: var(--font-size-12, 12px); font-variant-numeric: tabular-nums; }
 .pkh-xp-meter .bar { flex: 1; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(127, 127, 127, 0.25); }
 .pkh-xp-meter .bar i { display: block; height: 100%; border-radius: 3px; background: #c9a227; }
 .pkh-xp-meter.over .bar i { background: #e07b39; }
@@ -358,11 +358,11 @@
 .pkh-xp-row { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 6px; background: rgba(127, 127, 127, 0.1); }
 .pkh-xp-row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pkh-xp-row .sum { flex: none; min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; cursor: help; }
-.pkh-xp-row button { flex: none; width: 22px; height: 22px; padding: 0; font-size: 13px; }
+.pkh-xp-row button { flex: none; width: 22px; height: 22px; padding: 0; font-size: var(--font-size-13, 13px); }
 
-.pkh-xp-rules summary { font-size: 12px; opacity: 0.8; cursor: pointer; }
+.pkh-xp-rules summary { font-size: var(--font-size-12, 12px); opacity: 0.8; cursor: pointer; }
 .pkh-xp-rules .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
-.pkh-xp-rules label { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: 11px; }
+.pkh-xp-rules label { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: var(--font-size-11, 11px); }
 .pkh-xp-rules label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkh-xp-rules input[type="number"] { width: 100%; }
 /* the panel: the PCs (현황) or the lines (기록) scroll and take the room; tabs, cap and rules stay */
@@ -372,20 +372,20 @@
 /* award window */
 .pkh-xp-fills { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .pkh-xp-fill { display: flex; align-items: center; gap: 5px; }
-.pkh-xp-fill button { flex: none; width: 24px; height: 24px; padding: 0; font-size: 11px; }
-.pkh-xp-table { width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: 12.5px; }
+.pkh-xp-fill button { flex: none; width: 24px; height: 24px; padding: 0; font-size: var(--font-size-11, 11px); }
+.pkh-xp-table { width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: calc(var(--font-size-16, 16px) * 0.78125); }
 .pkh-xp-table th, .pkh-xp-table td { padding: 3px 4px; border: 0; text-align: left; vertical-align: middle; }
-.pkh-xp-table th { font-size: 11px; font-weight: 600; opacity: 0.7; }
+.pkh-xp-table th { font-size: var(--font-size-11, 11px); font-weight: 600; opacity: 0.7; }
 .pkh-xp-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pkh-xp-table .name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pkh-xp-table .up { font-size: 11.5px; font-weight: 700; color: #3fa860; white-space: nowrap; }
+.pkh-xp-table .up { font-size: calc(var(--font-size-16, 16px) * 0.71875); font-weight: 700; color: #3fa860; white-space: nowrap; }
 .pkh-xp-table tr.off td:not(:first-child) { opacity: 0.45; }
 /* award window: the rows scroll, the fill helpers and the buttons stay */
 #pf2e-kr-hud-xp-award .pkh-xp > * { flex: none; }
 #pf2e-kr-hud-xp-award .pkh-xp > .pkh-xp-rows { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 /* award window: other modules' buttons (hook pf2eKrHud.awardButtons), a small row above the action buttons */
 .pkh-xp-extra { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.pkh-xp-extra button { flex: 0 1 auto; width: auto; height: 26px; padding: 0 10px; font-size: 12px; line-height: 24px; white-space: nowrap; }
+.pkh-xp-extra button { flex: 0 1 auto; width: auto; height: 26px; padding: 0 10px; font-size: var(--font-size-12, 12px); line-height: 24px; white-space: nowrap; }
 
 /* chat card after 지급 */
 .pkh-xp-chat table { width: 100%; margin: 0; border: 0; font-size: 0.95em; }
@@ -405,29 +405,29 @@
 .rdio-float.pkh-xp-standee.minus { text-shadow: 0 0 4px #000, 0 2px 6px #000; }
 
 /* 파티 굴림 (group check): the GM's setup window and the chat card */
-.pkh-gc-setup { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-.pkh-gc-setup h4 { margin: 0 0 4px; padding: 0; border: none; font-size: 12px; font-weight: 600; opacity: 0.75; }
+.pkh-gc-setup { display: flex; flex-direction: column; gap: 8px; font-size: var(--font-size-13, 13px); }
+.pkh-gc-setup h4 { margin: 0 0 4px; padding: 0; border: none; font-size: var(--font-size-12, 12px); font-weight: 600; opacity: 0.75; }
 .pkh-gc-setup button { min-height: 0; margin: 0; line-height: normal; }
 .pkh-gc-setup input[type="number"] { width: 58px; flex: none; height: 26px; text-align: center; }
 .pkh-gc-setup .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
 .pkh-gc-setup .row label { display: flex; align-items: center; gap: 5px; margin: 0; }
-.pkh-gc-setup .hint { margin: 0; font-size: 12px; opacity: 0.7; }
+.pkh-gc-setup .hint { margin: 0; font-size: var(--font-size-12, 12px); opacity: 0.7; }
 .pkh-gc-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.pkh-gc-chips .chip { flex: none; width: auto; height: 24px; padding: 0 9px; border-radius: 12px; font-size: 12px; opacity: 0.65; }
+.pkh-gc-chips .chip { flex: none; width: auto; height: 24px; padding: 0 9px; border-radius: 12px; font-size: var(--font-size-12, 12px); opacity: 0.65; }
 .pkh-gc-chips .chip.on { opacity: 1; font-weight: 700; border-color: #c9a227; background: rgba(201, 162, 39, 0.28); }
 .pkh-gc-setup .quick { display: flex; flex-wrap: wrap; gap: 4px; }
-.pkh-gc-setup .quick button { flex: none; width: auto; height: 24px; padding: 0 7px; font-size: 11px; }
+.pkh-gc-setup .quick button { flex: none; width: auto; height: 24px; padding: 0 7px; font-size: var(--font-size-11, 11px); }
 .pkh-gc-setup .quick button b { margin-left: 2px; }
 .pkh-gc-people { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .pkh-gc-people label { display: flex; align-items: center; gap: 4px; margin: 0; }
-.pkh-gc-setup .auto { font-size: 11px; opacity: 0.7; }
-.pkh-gc-setup details summary { font-size: 12px; opacity: 0.8; cursor: pointer; }
-.pkh-gc-texts { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 8px; margin-top: 6px; font-size: 12px; }
+.pkh-gc-setup .auto { font-size: var(--font-size-11, 11px); opacity: 0.7; }
+.pkh-gc-setup details summary { font-size: var(--font-size-12, 12px); opacity: 0.8; cursor: pointer; }
+.pkh-gc-texts { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 8px; margin-top: 6px; font-size: var(--font-size-12, 12px); }
 .pkh-gc-setup .pkh-seat-buttons { margin-top: 2px; }
-/* setup window: the people take the room (scroll); the rest and the start button stay */
 #pf2e-kr-hud-group-check .pkh-gc-setup > * { flex: none; }
-#pf2e-kr-hud-group-check .pkh-gc-setup > div:has(> .pkh-gc-people) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-#pf2e-kr-hud-group-check .pkh-gc-people { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: flex-start; }
+/* the form scrolls as one when the window is made smaller (no second bar in the people list); the start button stays */
+#pf2e-kr-hud-group-check .pkh-gc-setup > .pkh-win-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+#pf2e-kr-hud-group-check .pkh-gc-setup > .pkh-win-body > * { flex: none; }
 
 /* chat card */
 .pkh-gc header { display: flex; align-items: center; gap: 6px; margin-bottom: 0.2rem; font-size: 1rem; }
@@ -441,9 +441,9 @@
 .pkh-gc-meter.neg b { color: #c4524a; }
 .pkh-gc.done.full .pkh-gc-meter .bar i, .pkh-gc.done.success .pkh-gc-meter .bar i { background: #3fa860; }
 .pkh-gc-rolls { display: flex; flex-direction: column; gap: 2px; margin: 0 0 0.35rem; padding: 0; list-style: none; font-size: 0.85rem; }
-.pkh-gc-rolls li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 2em; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(127, 127, 127, 0.1); }
+.pkh-gc-rolls li { display: grid; grid-template-columns: minmax(min(4.5em, 100%), 1fr) minmax(0, max-content) auto 2em; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(127, 127, 127, 0.1); }
 .pkh-gc-rolls .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.pkh-gc-rolls .skill { white-space: nowrap; opacity: 0.7; }
+.pkh-gc-rolls .skill { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.7; }   /* the skill gives way first in a narrow chat, not the name */
 .pkh-gc-rolls .deg { white-space: nowrap; font-weight: 700; }
 .pkh-gc-rolls .pkh-gc-re { margin-left: 3px; font-size: 0.8em; font-weight: 400; opacity: 0.7; }   /* this result came from a reroll (Hero Point) */
 .pkh-gc-rolls .pts { text-align: right; font-variant-numeric: tabular-nums; }
@@ -451,6 +451,36 @@
 .pkh-gc-rolls .d2 :is(.deg, .pts) { color: #3fa860; }
 .pkh-gc-rolls .d1 :is(.deg, .pts) { color: #c4524a; }
 .pkh-gc-rolls .d0 :is(.deg, .pts) { color: #9b2335; }
+/* a row with what was rolled: click opens it; right-click / long press: Hero Point reroll (group-check.mjs) */
+.pkh-gc-rolls li.has-res { cursor: pointer; -webkit-touch-callout: none; }
+.pkh-gc-rolls li.has-res:hover { background: rgba(127, 127, 127, 0.2); }
+.pkh-gc-rolls .pkh-gc-caret { display: inline-block; width: 0.75em; margin-right: 1px; font-size: 0.8em; opacity: 0.55; transition: transform 120ms ease; }
+.pkh-gc-rolls li.open .pkh-gc-caret { transform: rotate(90deg); }
+.pkh-gc-res { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 3px; margin: 1px 0 2px; padding: 4px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.14); font-size: 0.8rem; font-weight: 400; cursor: default; }
+.pkh-gc-res .line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; font-variant-numeric: tabular-nums; }
+.pkh-gc-res .die { display: inline-flex; align-items: center; gap: 3px; padding: 0 5px; border: 1px solid rgba(127, 127, 127, 0.55); border-radius: 4px; font-weight: 700; }
+.pkh-gc-res .die.n20 { color: #1f8a4c; border-color: currentColor; }
+.pkh-gc-res .die.n1 { color: #b8323f; border-color: currentColor; }
+.pkh-gc-res .mod, .pkh-gc-res .eq { opacity: 0.8; }
+.pkh-gc-res .tot { font-size: 1.05em; }
+.pkh-gc-res .dc { margin-left: auto; font-weight: 700; white-space: nowrap; opacity: 0.85; }
+.pkh-gc-res .mods { display: flex; flex-wrap: wrap; gap: 2px 3px; }
+.pkh-gc-res .mods span { padding: 0 4px; border-radius: 3px; background: rgba(127, 127, 127, 0.2); white-space: nowrap; font-size: 0.92em; }
+.pkh-gc-res .formula { font-size: 0.85em; opacity: 0.6; overflow-wrap: anywhere; }
+.pkh-gc-res .first { font-size: 0.9em; opacity: 0.75; }
+.pkh-gc-res .first i { margin-right: 2px; font-size: 0.85em; }
+.pkh-gc-res button { width: auto; align-self: flex-start; margin: 1px 0 0; padding: 0 8px; line-height: 22px; font-size: 0.78rem; }
+#pkh-gc-menu {
+  position: fixed; z-index: 1000; display: flex; flex-direction: column; gap: 2px; max-width: 260px; padding: 5px;
+  border-radius: 8px; border: 1px solid #6b5a2f; background: rgba(15, 12, 9, 0.97); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); color: #efe6d8;
+}
+#pkh-gc-menu button {
+  display: flex; align-items: center; gap: 8px; width: auto; min-height: 0; margin: 0; padding: 0.35rem 0.6rem;
+  border: none; border-radius: 5px; background: transparent; color: inherit; font-size: 0.8rem; text-align: left; white-space: nowrap; cursor: pointer; line-height: 1.2;
+}
+#pkh-gc-menu button:hover:not(:disabled) { background: rgba(201, 162, 39, 0.16); color: #f0d98a; }
+#pkh-gc-menu button:disabled { opacity: 0.5; cursor: default; }
+#pkh-gc-menu small { padding: 0 0.6rem 2px; font-size: 0.72rem; opacity: 0.75; }
 .pkh-gc-wait { margin: 0 0 0.35rem; font-size: 0.78rem; opacity: 0.7; }
 .pkh-gc-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
 .pkh-gc-buttons button { flex: 1 1 auto; width: auto; min-width: 40%; margin: 0; padding: 0 8px; line-height: 26px; font-size: 0.85rem; }
@@ -466,32 +496,33 @@
 .pkh-gc-result.critFailure { border-left-color: #9b2335; } .pkh-gc-result.critFailure b { color: #9b2335; }
 
 /* 지식 답하기 (Recall Knowledge answer): the GM's window and the chat card */
-.pkh-rk { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+.pkh-rk { display: flex; flex-direction: column; gap: 7px; font-size: var(--font-size-13, 13px); }
 .pkh-rk button { min-height: 0; margin: 0; line-height: normal; }
 .pkh-rk-head { display: flex; align-items: center; gap: 6px; min-height: 28px; }
 .pkh-rk-head img { flex: none; width: 28px; height: 28px; object-fit: cover; border: none; border-radius: 4px; }
 .pkh-rk-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pkh-rk-head .lv, .pkh-rk-head .hint { font-size: 12px; opacity: 0.7; white-space: nowrap; }
+.pkh-rk-head .lv, .pkh-rk-head .hint { font-size: var(--font-size-12, 12px); opacity: 0.7; white-space: nowrap; }
 .pkh-rk-head [data-act="pick"] { flex: none; width: 26px; height: 24px; margin-left: auto; padding: 0; }
 .pkh-rk .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
 .pkh-rk .row select { flex: 1; min-width: 0; height: 26px; }
 .pkh-rk .dubious { color: #c9a227; }
 .pkh-rk-seg { display: flex; flex-wrap: wrap; gap: 3px; }
-.pkh-rk-seg button { flex: 1 1 auto; width: auto; height: 24px; padding: 0 8px; font-size: 12px; white-space: nowrap; opacity: 0.65; }
+.pkh-rk-seg button { flex: 1 1 auto; width: auto; height: 24px; padding: 0 8px; font-size: var(--font-size-12, 12px); white-space: nowrap; opacity: 0.65; }
 .pkh-rk-seg button.on { opacity: 1; font-weight: 700; border-color: #c9a227; background: rgba(201, 162, 39, 0.28); }
 .pkh-rk-lines { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
-/* the lines scroll (bar on the right) and take the room when the window is made bigger; the rest stays put */
 #pf2e-kr-hud-recall .window-content { display: flex; flex-direction: column; overflow: hidden; }
 #pf2e-kr-hud-recall .pkh-rk { flex: 1 1 auto; min-height: 0; }
 #pf2e-kr-hud-recall .pkh-rk > * { flex: none; }
-#pf2e-kr-hud-recall .pkh-rk > .pkh-rk-lines { flex: 1 1 auto; min-height: 60px; overflow-y: auto; padding-right: 2px; }
+/* the creature stays on top and the buttons under; what is between scrolls as one when the window is made smaller */
+#pf2e-kr-hud-recall .pkh-rk > .pkh-win-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 7px; padding-right: 2px; }
+#pf2e-kr-hud-recall .pkh-rk > .pkh-win-body > * { flex: none; }
 .pkh-rk-lines li { display: flex; align-items: center; gap: 5px; }
-.pkh-rk-lines .mark { flex: none; width: 14px; font-size: 11px; text-align: center; }
+.pkh-rk-lines .mark { flex: none; width: 14px; font-size: var(--font-size-11, 11px); text-align: center; }
 .pkh-rk-lines .is-true .mark { color: #3fa860; }
 .pkh-rk-lines .is-false .mark { color: #c4524a; }
 .pkh-rk-lines input { flex: 1; min-width: 0; height: 26px; }
 .pkh-rk-lines button, .pkh-rk-lines .pad { flex: none; width: 26px; height: 24px; padding: 0; }
-.pkh-rk .empty { margin: 0; font-size: 12px; opacity: 0.7; }
+.pkh-rk .empty { margin: 0; font-size: var(--font-size-12, 12px); opacity: 0.7; }
 .pkh-rk .pkh-seat-buttons { margin-top: 2px; }
 
 /* chat */
@@ -503,14 +534,14 @@
 
 /* 전투 경험치: 현황 / 기록 tabs */
 .pkh-xp-tabs { display: flex; gap: 4px; margin-bottom: 6px; }
-.pkh-xp-tabs button { flex: 1; padding: 2px 6px; font-size: 12px; opacity: 0.7; }
+.pkh-xp-tabs button { flex: 1; padding: 2px 6px; font-size: var(--font-size-12, 12px); opacity: 0.7; }
 .pkh-xp-tabs button.active { opacity: 1; border-color: #e0b75a; box-shadow: inset 0 -2px 0 #e0b75a; }
 .pkh-xp-tabs small { opacity: 0.7; font-variant-numeric: tabular-nums; }
-.pkh-xp-logbar { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; }
+.pkh-xp-logbar { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: var(--font-size-12, 12px); }
 .pkh-xp-logbar select { flex: 1; min-width: 0; }
 .pkh-xp-loglist { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
-.pkh-xp-loglist .round { margin-top: 4px; font-size: 11px; font-weight: bold; opacity: 0.65; }
-.pkh-xp-log { display: flex; align-items: baseline; gap: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(127, 127, 127, 0.08); font-size: 12px; }
+.pkh-xp-loglist .round { margin-top: 4px; font-size: var(--font-size-11, 11px); font-weight: bold; opacity: 0.65; }
+.pkh-xp-log { display: flex; align-items: baseline; gap: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(127, 127, 127, 0.08); font-size: var(--font-size-12, 12px); }
 .pkh-xp-log .who { flex: none; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
 .pkh-xp-log .why { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pkh-xp-log .why em { font-style: normal; opacity: 0.7; }
@@ -518,19 +549,19 @@
 .pkh-xp-log.k-kill b { color: #e05252; }
 .pkh-xp-log.k-support b { color: #7bd389; }
 .pkh-xp-log.k-gm b { color: #9aa0a6; }
-.pkh-xp-share { margin: 2px 0 6px; font-size: 12px; opacity: 0.85; }
-.pkh-xp-sharebox { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; }
+.pkh-xp-share { margin: 2px 0 6px; font-size: var(--font-size-12, 12px); opacity: 0.85; }
+.pkh-xp-sharebox { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: var(--font-size-12, 12px); }
 /* 경험치 예외 목록: the button in 경험치 기준, and its window (drop actions on it; a line each) */
-.pkh-xp-exbtn { width: auto; margin-top: 6px; padding: 2px 8px; font-size: 12px; line-height: 1.4; }
-#pf2e-kr-hud-xp-exceptions .pkh-xp-ex { display: flex; flex-direction: column; gap: 8px; min-height: 160px; flex: 1 1 auto; }
+.pkh-xp-exbtn { width: auto; margin-top: 6px; padding: 2px 8px; font-size: var(--font-size-12, 12px); line-height: 1.4; }
+#pf2e-kr-hud-xp-exceptions .pkh-xp-ex { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; }   /* (made smaller than this: it scrolls, nothing is cut) */
 #pf2e-kr-hud-xp-exceptions .pkh-xp-ex > * { flex: none; }
 #pf2e-kr-hud-xp-exceptions .pkh-xp-ex > ul { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-.pkh-xp-ex .drop { margin: 0; padding: 8px 10px; border: 1px dashed rgba(201, 165, 74, 0.6); border-radius: 6px; font-size: 12px; opacity: 0.85; text-align: center; }
+.pkh-xp-ex .drop { margin: 0; padding: 8px 10px; border: 1px dashed rgba(201, 165, 74, 0.6); border-radius: 6px; font-size: var(--font-size-12, 12px); opacity: 0.85; text-align: center; }
 .pkh-xp-ex ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .pkh-xp-ex li { display: grid; grid-template-columns: 28px 1fr auto auto 26px; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 5px; background: rgba(0, 0, 0, 0.18); }
 .pkh-xp-ex li img { width: 28px; height: 28px; border: 0; border-radius: 4px; }
 .pkh-xp-ex li .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pkh-xp-ex li label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 12px; white-space: nowrap; }
+.pkh-xp-ex li label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: var(--font-size-12, 12px); white-space: nowrap; }
 .pkh-xp-ex li input[type="number"] { width: 44px; height: 24px; text-align: center; }
 .pkh-xp-ex li button { width: 26px; height: 24px; min-height: 0; padding: 0; line-height: 1; }
-.pkh-xp-ex .empty, .pkh-xp-ex .note { margin: 0; font-size: 12px; opacity: 0.7; }
+.pkh-xp-ex .empty, .pkh-xp-ex .note { margin: 0; font-size: var(--font-size-12, 12px); opacity: 0.7; }

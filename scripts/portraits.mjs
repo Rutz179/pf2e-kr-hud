@@ -174,6 +174,55 @@ function hpColor(pct) {
   return "var(--pkh-hp-low)";
 }
 
+/*
+ * Rutz's PF2e Days: one "today" line under the picture, e.g. "수리 중 · 6분".
+ * game.rutzDays.now(actor) → { label, minutesLeft: number | null, icon? } or null. Nothing shows without Days or for null.
+ * Refreshed on Hooks "rutzDaysNow" ({ actorId } or nothing = everyone) and on every game-time change.
+ */
+let daysWarned = false;
+export function daysToday(actor) {
+  const api = globalThis.game?.rutzDays;
+  if (!actor || typeof api?.now !== "function") return null;
+  let v = null;
+  try { v = api.now(actor); } catch (err) {
+    if (!daysWarned) { daysWarned = true; console.warn(`${MODULE_ID} | Days now()`, err); }
+    return null;
+  }
+  if (!v || typeof v !== "object" || typeof v.then === "function") return null;
+  const label = String(v.label ?? "").replace(/\s+/g, " ").trim();
+  if (!label) return null;
+  const left = v.minutesLeft === null || v.minutesLeft === undefined || v.minutesLeft === "" ? NaN : Number(v.minutesLeft);
+  return { label, minutesLeft: Number.isFinite(left) ? left : null, icon: typeof v.icon === "string" ? v.icon.trim() : "" };
+}
+
+/** 6 → "6분", 80 → "1시간 20분", 1500 → "1일 1시간" (rounded up: time is left until the last minute). */
+export function daysLeftText(minutes) {
+  const m = Math.ceil(Number(minutes));
+  if (!Number.isFinite(m) || m <= 0) return "";
+  if (m < 60) return t("Portraits.Days.Min", { n: m });
+  if (m < 1440) {
+    const h = Math.floor(m / 60), r = m % 60;
+    return r ? t("Portraits.Days.HourMin", { h, m: r }) : t("Portraits.Days.Hour", { h });
+  }
+  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  return h ? t("Portraits.Days.DayHour", { d, h }) : t("Portraits.Days.Day", { d });
+}
+
+/** A Font Awesome name ("fa-hammer", "fa-solid fa-hammer"), a picture path, or a short symbol. */
+function daysIconHtml(icon) {
+  if (!icon) return "";
+  if (/[/.](?:webp|png|jpe?g|gif|svg|avif)$/i.test(icon) || icon.includes("/")) return `<img src="${esc(icon)}" alt="">`;
+  if (/(^|\s)fa-/.test(icon)) return `<i class="${/(^|\s)(fa-(solid|regular|light|thin|duotone|brands)|fas|far|fab)(\s|$)/.test(icon) ? "" : "fa-solid "}${esc(icon)}"></i>`;
+  return `<span class="ic">${esc([...icon].slice(0, 2).join(""))}</span>`;
+}
+
+export function daysLineHtml(actor) {
+  const d = daysToday(actor);
+  if (!d) return "";
+  const left = d.minutesLeft === null ? "" : daysLeftText(d.minutesLeft);
+  return `${daysIconHtml(d.icon)}<span class="tx">${esc(d.label)}</span>${left ? `<span class="left">· ${esc(left)}</span>` : ""}`;
+}
+
 function storedLayout() {
   return foundry.utils.deepClone(setting("portraitLayout", {}) ?? {});
 }
@@ -265,12 +314,14 @@ export class PortraitStage {
       const down = bars.length > 0 && (Number(bars[0].value) || 0) <= 0;
       const showNumbers = numbers === "all" || (numbers === "owner" && actor.isOwner);
       const framing = frameOf(actor.getFlag?.(MODULE_ID, "portraitFrame"));
+      const days = gm ? "" : daysLineHtml(actor);
       return `
         <div class="pkh-portrait ${key} ${down ? "down" : ""} ${key === mine ? "mine" : ""}${gm ? " gm" : ""}" data-slot="${key}" data-actor-id="${actor.id}">
           <div class="pkh-portrait-frame${frameClass(framing)}"${key === mine ? ` data-tooltip="${esc(t("Portraits.AwayTip"))}"` : ""}>${pictureHtml(portraitSrc(actor), framing)}</div>
           <div class="pkh-away" hidden><i class="fa-solid fa-moon"></i> ${esc(t("Portraits.Away"))}</div>
           <div class="pkh-portrait-name"><span>${esc(displayName(actor.name))}</span></div>${bars.map(b => barHtml(b, showNumbers, bars.length > 1)).join("")}
           ${gm ? "" : badgesHtml(actor, showNumbers)}
+          ${gm ? "" : `<div class="pkh-days"${days ? "" : " hidden"}>${days}</div>`}
           <div class="pkh-bubble" hidden></div>
           ${this.editing ? `<div class="pkh-edit-tag">${key.toUpperCase()} · ${t("Portraits.EditTag")}</div>` : ""}
         </div>`;
@@ -278,6 +329,37 @@ export class PortraitStage {
 
     this.applyVoiceHighlight();
     this.layout();
+  }
+
+  /** Days' "today" line, batched to one pass per frame: an actor id, or null for everyone. */
+  scheduleDays(actorId = null) {
+    if (actorId) (this._daysIds ??= new Set()).add(actorId);
+    else this._daysAll = true;
+    if (this._daysFrame) return;
+    this._daysFrame = requestAnimationFrame(() => {
+      this._daysFrame = 0;
+      const ids = this._daysAll ? null : this._daysIds;
+      this._daysAll = false;
+      this._daysIds = null;
+      this.refreshDays(ids);
+    });
+  }
+
+  /** Redraw only the Days lines (a set of actor ids, or all); a line that appears or goes away re-lays the cards. */
+  refreshDays(ids = null) {
+    const el = this.element;
+    if (!el) return false;
+    if (typeof game.rutzDays?.now !== "function" && !el.querySelector(".pkh-days:not([hidden])")) return false;
+    let moved = false;
+    for (const line of el.querySelectorAll(".pkh-portrait .pkh-days")) {
+      const id = line.closest(".pkh-portrait")?.dataset.actorId;
+      if (ids && !ids.has(id)) continue;
+      const html = daysLineHtml(game.actors?.get(id));
+      if (line.__pkhDays !== html) { line.__pkhDays = html; line.innerHTML = html; }
+      if (line.hidden !== !html) { line.hidden = !html; moved = true; }
+    }
+    if (moved) this.layout();
+    return moved;
   }
 
   /**
@@ -345,14 +427,17 @@ export class PortraitStage {
     const occupiedRows = new Set(autoNodes.map(n => ROW_OF[n.dataset.slot]));
     const rows = occupiedRows.size ? Math.max(...occupiedRows) + 1 : 1;
 
-    // Name + HP bar height as actually rendered (follows the font-size setting),
+    // Name + HP bar (+ Days line) height as actually rendered (follows the font-size setting), the tallest card's,
     // so tall full-body art from the card below never covers the text above.
-    const sample = autoNodes[0] ?? el.querySelector(".pkh-portrait");
+    const samples = autoNodes.length ? autoNodes : [...el.querySelectorAll(".pkh-portrait")].slice(0, 1);
     let label = 40;
-    if (sample) {
-      sample.style.setProperty("--pkh-card-w", `${wanted}px`);
-      const frame = sample.querySelector(".pkh-portrait-frame");
-      label = Math.max(24, sample.offsetHeight - (frame?.offsetHeight ?? wanted));
+    if (samples.length) {
+      label = 24;
+      for (const sample of samples) {
+        sample.style.setProperty("--pkh-card-w", `${wanted}px`);
+        const frame = sample.querySelector(".pkh-portrait-frame");
+        label = Math.max(label, sample.offsetHeight - (frame?.offsetHeight ?? wanted));
+      }
     }
     const maxCard = (band - (rows - 1) * ROW_GAP) / rows - label;
     const width = Math.max(64, Math.min(wanted, Math.floor(maxCard)));
@@ -714,6 +799,10 @@ export function initPortraits() {
   // whose turn it is, and combat starting or ending (pictures clickable then)
   const turnLight = () => overlay.applyVoiceHighlight();
   for (const hook of ["combatStart", "combatTurnChange", "updateCombat", "deleteCombat", "createCombat"]) Hooks.on(hook, turnLight);
+  // Days' "today" line: its own hook ({ actorId } or nothing = everyone), any game-time change, Days starting after us
+  Hooks.on("rutzDaysNow", payload => overlay.scheduleDays((typeof payload === "string" ? payload : payload?.actorId) || null));
+  Hooks.on("updateWorldTime", () => overlay.scheduleDays(null));
+  Hooks.on("rutzDaysReady", () => overlay.scheduleDays(null));
   Hooks.on("rtcUserSpeaking", (userId, speaking) => setSpeaking(userId, speaking));
   // 자리비움: a key pressed on this computer brings its player back; coming back into the game does too.
   document.addEventListener("keydown", () => { if (isAway(game.user)) setAway(game.user, false); }, true);

@@ -225,6 +225,7 @@ function windowHtml() {
   return `<div class="pkh-rk">
     <div class="pkh-rk-head">${head}
       <button type="button" data-act="pick" data-tooltip="${esc(t("Recall.UseSelected"))}" aria-label="${esc(t("Recall.UseSelected"))}"><i class="fa-solid fa-crosshairs"></i></button></div>
+    <div class="pkh-win-body">
     <label class="row">${esc(t("Recall.Asker"))}
       <select name="asker"><option value="">—</option>${people}</select>
       ${dubious ? `<i class="fa-solid fa-circle-question dubious" data-tooltip="${esc(t("Recall.HasDubious"))}"></i>` : ""}</label>
@@ -232,6 +233,7 @@ function windowHtml() {
     ${close}
     ${chips}
     ${lines}
+    </div>
     <div class="pkh-seat-buttons">
       <button type="button" data-act="whisper" class="primary"${who ? "" : " disabled"}><i class="fa-solid fa-user-secret"></i> ${esc(t("Recall.Whisper"))}</button>
       <button type="button" data-act="public"><i class="fa-solid fa-comment"></i> ${esc(t("Recall.Public"))}</button>

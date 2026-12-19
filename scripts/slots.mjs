@@ -304,12 +304,12 @@ export function openSlotTextDialog(actor, row, col, entry) {
   new SimpleWindow({
     title: t("Slots.Text.Title"),
     width: 300,
-    html: `<div class="pkh-slot-text-edit">
+    html: `<div class="pkh-slot-text-edit"><div class="pkh-win-body">
       <div class="pkh-slot txt preview">${slotTextHtml({ label: label || "?", color })}</div>
       <div class="fields">
         <input type="text" name="label" maxlength="${SLOT_TEXT_MAX}" value="${esc(label)}" placeholder="${esc(t("Slots.Text.Label"))}" autocomplete="off">
         <div class="swatches">${swatches}<input type="color" name="color" value="${color}" data-tooltip="${esc(t("Slots.Text.Custom"))}"></div>
-      </div>
+      </div></div>
       <div class="pkh-seat-buttons">
         <button type="button" data-act="cancel">${t("Common.Cancel")}</button>
         <button type="button" data-act="save" class="primary"><i class="fa-solid fa-check"></i> ${t("Common.Save")}</button>

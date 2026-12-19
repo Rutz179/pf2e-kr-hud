@@ -51,7 +51,7 @@ export const TABS = [
     sections: [
       { title: "SettingsWindow.Sections.ClockDice", keys: ["chatDock", "clockCalendar", "clock12h"] },
       { title: "SettingsWindow.Sections.FontSize", keys: ["chatBodyFont", "chatFontSize", "chatSidebarWidth", "chatHideEditorMenu", "chatFaceZoom"] },
-      { title: "SettingsWindow.Sections.Messages", keys: ["chatGrouping", "chatGroupWindow", "chatEdit", "whisperPolicy", "notesJournal", ...(TABLE_EDITION ? ["windowMinButton"] : [])] },
+      { title: "SettingsWindow.Sections.Messages", keys: ["chatGrouping", "chatGroupWindow", "chatFold", "chatEdit", "whisperPolicy", "notesJournal", ...(TABLE_EDITION ? ["windowMinButton"] : [])] },
       { title: "SettingsWindow.Sections.LongSessions", keys: ["chatTrim", "chatTrimKeep", "chatJumpButton"] },
       { title: "SettingsWindow.Sections.Typing", keys: ["typingIndicator", "typingShowKeeper", "typingReserveHeight", "typingSelector"] }
     ],

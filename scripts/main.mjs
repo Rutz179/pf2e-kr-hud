@@ -17,10 +17,11 @@ import { openSettings, registerSettingsWindows } from "./settings-window.mjs";
 import { patchChatPortraits, registerChatFaceSettings } from "./chat-faces.mjs";
 import { installCalmTooltips } from "./tips.mjs";
 import { initChatTrim, registerChatTrimSettings } from "./chat-trim.mjs";
+import { initChatFold, registerChatFoldSettings } from "./chat-fold.mjs";
 import { initBulkDamage, registerBulkDamageSettings } from "./bulk-damage.mjs";
 import { initSustain, registerSustainSettings } from "./sustain.mjs";
 import { initSkills, registerSkillsSettings } from "./skills.mjs";
-import { initBrowserLegacy, registerBrowserLegacySettings } from "./browser-legacy.mjs";
+import { initBrowserLegacy, registerBrowserLegacySettings, restoreAfterKr } from "./browser-legacy.mjs";
 import { registerPolyglotSettings } from "./polyglot.mjs";
 import { initNotesJournal, registerNotesJournalSettings } from "./notes-journal.mjs";
 import { initChatEdit, registerChatEditSettings } from "./chat-edit.mjs";
@@ -134,6 +135,10 @@ Hooks.once("init", () => {
   if (on("contingency")) registerContingencySettings();
   registerTurnTrackerSettings();
   registerChatTrimSettings();
+  if (on("chatFold")) {
+    registerChatFoldSettings();
+    initChatFold();          // render hooks now, so repeated action cards drawn at start-up fold too
+  }
   registerPolyglotSettings();
   registerNotesJournalSettings();
   registerChatEditSettings();
@@ -196,6 +201,7 @@ Hooks.once("ready", () => {
   initGroupCheck();
   initSkills();
   initBrowserLegacy();
+  restoreAfterKr().catch(err => console.warn(`${MODULE_ID} | PF2e-KR left over`, err));   // PF2e-KR off: its browser choices / empty folders (once, active GM)
   registerInfusedHelper();
   game.pf2eKrHud = { ...(game.pf2eKrHud ?? {}), settings: openSettings, diagnostics: openDiagnostics, xp: openXp, groupCheck: openGroupCheck, recall: openRecall };
   console.log(`${MODULE_ID} | ready`);

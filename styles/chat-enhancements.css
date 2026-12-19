@@ -105,7 +105,7 @@ body.pkh-fixed-sidebar { --sidebar-width: var(--pkh-sidebar-width); }
   background: none !important;
 
   font-family: var(--pkh-chat-font);
-  font-size: 11.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.71875);
   font-style: italic;
   line-height: 1.4;
   color: rgba(236, 236, 244, 0.6);
@@ -175,7 +175,7 @@ body.pkh-fixed-sidebar { --sidebar-width: var(--pkh-sidebar-width); }
   width: 100%;
   padding: 0 6px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
   font-style: italic;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -266,7 +266,7 @@ body:has(.polyglot-lang-select .ts-wrapper.dropdown-active) :is(#pkh-dice, #pkh-
   position: absolute; right: 4px; bottom: 3px; width: 22px; height: 22px; min-height: 0; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border: none; border-radius: 4px; background: rgba(0, 0, 0, 0.35); color: #e8e1d2;
-  font-size: 11px; line-height: 1; opacity: 0; cursor: pointer; transition: opacity 0.12s;
+  font-size: var(--font-size-11, 11px); line-height: 1; opacity: 0; cursor: pointer; transition: opacity 0.12s;
 }
 .chat-message.pkh-can-edit:hover .pkh-edit-btn { opacity: 0.75; }
 .chat-message .pkh-edit-btn:hover { opacity: 1; background: rgba(0, 0, 0, 0.6); }
@@ -280,3 +280,22 @@ body:has(.polyglot-lang-select .ts-wrapper.dropdown-active) :is(#pkh-dice, #pkh-
 .chat-message .pkh-chat-edit-bar > span { flex: 1; opacity: 0.7; }
 .chat-message .pkh-chat-edit-bar button { width: auto; min-height: 0; height: 22px; padding: 0 8px; line-height: 20px; font-size: 0.95em; }
 .chat-message .pkh-chat-edit-bar button.go { border-color: #b09040; font-weight: 600; }
+
+/* ---------------- repeated action cards in combat, folded to one line (chat-fold.mjs; the HUD's setting switches body.pkh-chat-fold) ---------------- */
+.chat-message > .pkh-fold-line { display: none; }
+body.pkh-chat-fold .chat-message.pkh-fold > .pkh-fold-line {
+  display: flex; align-items: center; gap: 6px; min-height: 26px; cursor: pointer; user-select: none;
+  font-size: 0.86rem; line-height: 1.2;
+}
+body.pkh-chat-fold .chat-message.pkh-fold:not(.pkh-fold-open) > :not(.pkh-fold-line) { display: none !important; }
+body.pkh-chat-fold .chat-message.pkh-fold:not(.pkh-fold-open) { padding-top: 3px !important; padding-bottom: 3px !important; }
+body.pkh-chat-fold .chat-message.pkh-fold.pkh-fold-open > .pkh-fold-line { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px dashed rgba(127, 127, 127, 0.4); }
+.pkh-fold-line .pkh-fold-face { flex: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 1px solid rgba(127, 127, 127, 0.5); }
+.pkh-fold-line .pkh-fold-glyph { flex: none; font-family: "Pathfinder2eActions", var(--font-body, sans-serif); font-size: 1.05em; line-height: 1; }
+.pkh-fold-line .pkh-fold-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.pkh-fold-line .pkh-fold-count { flex: none; font-size: 0.85em; opacity: 0.72; white-space: nowrap; }
+.pkh-fold-line button {
+  flex: none; width: 24px; height: 22px; min-height: 0; margin: 0; padding: 0;
+  display: grid; place-items: center; line-height: 1; font-size: 0.75rem; cursor: pointer;
+}
+.pkh-fold-line button:focus-visible { outline: 2px solid var(--color-border-highlight, #ff6400); outline-offset: 1px; }

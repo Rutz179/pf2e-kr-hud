@@ -32,7 +32,7 @@ export const FEATURES = {
   // C: PF2e rules
   reactions: PF2E, contingency: PF2E, cover: PF2E, elevation: PF2E, sustain: PF2E, xp: PF2E, groupCheck: PF2E,
   recall: PF2E, skillsPage: PF2E, browserLegacy: PF2E, bulkDamage: PF2E, infusedHelper: PF2E, rollRequest: PF2E,
-  flatChecks: PF2E, pf2eDefaults: PF2E,
+  flatChecks: PF2E, pf2eDefaults: PF2E, chatFold: PF2E,
   // B: GM damage / healing button on the HUD (needs the system's damage method; daggerheart: thresholds, left out)
   quickDamage: ["dnd5e", "dragonbane", "age-system", "other"]
 };

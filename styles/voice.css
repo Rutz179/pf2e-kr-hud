@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
 }
-#pkh-voice-mapping .pkh-vmap { flex: 1 1 auto; min-height: 0; }
+#pkh-voice-mapping .pkh-vmap { flex: 1 1 auto; min-height: 0; overflow-y: auto; }   /* smaller than its fixed rows: the whole content scrolls */
 .pkh-vmap {
   box-sizing: border-box;
   height: 100%;
@@ -24,7 +24,7 @@
   padding: 7px 10px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.2);
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
 }
 .pkh-vmap .vmap-state { font-weight: 700; white-space: nowrap; }
 .pkh-vmap .vmap-state.on { color: #6ddc91; }
@@ -38,7 +38,7 @@
   white-space: nowrap;
   opacity: 0.6;
   font-family: monospace;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
 }
 .pkh-vmap .vmap-head,
 .pkh-vmap .vmap-row {
@@ -49,7 +49,7 @@
 }
 .pkh-vmap .vmap-head {
   flex: 0 0 auto;
-  font-size: 10.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.65625);
   opacity: 0.6;
   padding: 0 2px;
 }
@@ -105,11 +105,11 @@
 }
 .pkh-vmap .vmap-heard h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
 }
 .pkh-vmap .vmap-heard .hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
 }
 .pkh-vmap .vmap-heard-list {
   display: flex;
@@ -121,10 +121,10 @@
   grid-template-columns: 14px auto minmax(0, 1fr) 30px;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
 }
 .pkh-vmap .vmap-heard-row code {
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
 }
 .pkh-vmap .vmap-heard-row .who {
   opacity: 0.75;
@@ -146,7 +146,7 @@
   display: flex;
   flex-direction: column;
 }
-#pkh-voice-setup .pkh-vsetup { flex: 1 1 auto; min-height: 0; }
+#pkh-voice-setup .pkh-vsetup { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .pkh-vsetup {
   box-sizing: border-box;
   height: 100%;
@@ -167,7 +167,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
   opacity: 0.45;
 }
 .pkh-vsetup .vs-steps li span {
@@ -178,7 +178,7 @@
   place-items: center;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   font-weight: 700;
 }
 .pkh-vsetup .vs-steps li.active { opacity: 1; font-weight: 700; }
@@ -193,7 +193,7 @@
   scrollbar-gutter: stable;
 }
 .pkh-vsetup h3 { margin: 0 0 10px; }
-.pkh-vsetup h4 { margin: 16px 0 4px; font-size: 13px; }
+.pkh-vsetup h4 { margin: 16px 0 4px; font-size: var(--font-size-13, 13px); }
 .pkh-vsetup .vs-choice {
   display: grid;
   grid-template-columns: auto 34px 1fr;
@@ -210,19 +210,19 @@
   background: rgba(88, 101, 242, 0.12);
 }
 .pkh-vsetup .vs-choice > i {
-  font-size: 22px;
+  font-size: calc(var(--font-size-16, 16px) * 1.375);
   margin-top: 2px;
   opacity: 0.8;
 }
 .pkh-vsetup .vs-choice p {
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
   opacity: 0.75;
 }
 .pkh-vsetup .vs-guide {
   margin: 0 0 12px;
   padding-left: 20px;
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
   line-height: 1.7;
 }
 .pkh-vsetup .vs-field {
@@ -231,7 +231,7 @@
 .pkh-vsetup .vs-field label {
   display: block;
   margin-bottom: 3px;
-  font-size: 12px;
+  font-size: var(--font-size-12, 12px);
   font-weight: 600;
 }
 .pkh-vsetup .vs-field .secret {
@@ -240,7 +240,7 @@
   border-radius: 999px;
   background: rgba(236, 192, 105, 0.2);
   color: #ecc069;
-  font-size: 10px;
+  font-size: var(--font-size-10, 10px);
   font-weight: 600;
 }
 .pkh-vsetup .vs-code {
@@ -254,7 +254,7 @@
   padding: 10px 44px 10px 12px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.4);
-  font-size: 11.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.71875);
   line-height: 1.5;
   white-space: pre;
   user-select: all;
@@ -275,7 +275,7 @@
 }
 .pkh-vsetup button.small {
   width: auto;
-  font-size: 11.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.71875);
 }
 .pkh-vsetup .vs-state {
   margin: 10px 0;
@@ -323,7 +323,7 @@
 }
 .pkh-vsetup .vs-howto p {
   margin: 0 0 6px;
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
   line-height: 1.6;
 }
 .pkh-vsetup .vs-saved {
@@ -332,7 +332,7 @@
   border-radius: 8px;
   background: rgba(59, 165, 93, 0.14);
   color: #b9f0cb;
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
   line-height: 1.6;
 }
 .pkh-vsetup .vs-saved.fallback {
@@ -342,7 +342,7 @@
 .pkh-vsetup .vs-saved .hint {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   opacity: 0.75;
 }
 .pkh-vsetup .vs-more {
@@ -350,7 +350,7 @@
   padding: 8px 12px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.04);
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
 }
 .pkh-vsetup .vs-more summary {
   cursor: pointer;
@@ -371,7 +371,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 3px;
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
 }
 .pkh-vsetup .vs-cmd-no {
   width: 20px;
@@ -382,12 +382,12 @@
   border-radius: 50%;
   background: #5865f2;
   color: #fff;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
   font-weight: 700;
 }
 .pkh-vsetup .vs-cmd .hint {
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: var(--font-size-11, 11px);
 }
 .pkh-vsetup .vs-code pre.secret {
   border-left: 3px solid #ecc069;
@@ -409,18 +409,18 @@
   background: rgba(196, 68, 47, 0.18);
   border-left: 3px solid #c4442f;
   color: #ffd2c9;
-  font-size: 12.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.78125);
   line-height: 1.6;
 }
 .pkh-vsetup .vs-safe {
   color: #9fe0b6;
-  font-size: 11.5px;
+  font-size: calc(var(--font-size-16, 16px) * 0.71875);
 }
 
 /* link manager: team tabs, voice rooms as buttons, follow the GM */
 .pkh-vmap .vmap-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
-.pkh-vmap .vmap-tab { flex: 0 0 auto; width: auto; height: auto; min-height: 26px; padding: 2px 10px; line-height: 1.4; border-radius: 13px; font-size: 12px; }
-.pkh-vmap .vmap-tab .n { margin-left: 6px; opacity: 0.6; font-size: 11px; }
+.pkh-vmap .vmap-tab { flex: 0 0 auto; width: auto; height: auto; min-height: 26px; padding: 2px 10px; line-height: 1.4; border-radius: 13px; font-size: var(--font-size-12, 12px); }
+.pkh-vmap .vmap-tab .n { margin-left: 6px; opacity: 0.6; font-size: var(--font-size-11, 11px); }
 .pkh-vmap .vmap-tab.active { background: rgba(255, 200, 110, 0.22); border-color: rgba(255, 200, 110, 0.6); font-weight: 700; }
 .pkh-vmap .vmap-tab.add { padding: 2px 8px; }
 .pkh-vmap .vmap-tab.dragover { outline: 2px dashed rgba(255, 200, 110, 0.8); }
@@ -430,7 +430,7 @@
 .pkh-vmap .vmap-follow.off { opacity: 0.7; }
 .pkh-vmap .vmap-rooms { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
 .pkh-vmap .vmap-guild { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.pkh-vmap .vmap-guild .g { flex-basis: 100%; font-size: 11px; opacity: 0.7; }
-.pkh-vmap .vmap-room { flex: 0 0 auto; width: auto; height: auto; min-height: 26px; padding: 2px 9px; line-height: 1.4; font-size: 12px; }
+.pkh-vmap .vmap-guild .g { flex-basis: 100%; font-size: var(--font-size-11, 11px); opacity: 0.7; }
+.pkh-vmap .vmap-room { flex: 0 0 auto; width: auto; height: auto; min-height: 26px; padding: 2px 9px; line-height: 1.4; font-size: var(--font-size-12, 12px); }
 .pkh-vmap .vmap-room.here { background: rgba(109, 220, 145, 0.2); border-color: rgba(109, 220, 145, 0.7); font-weight: 700; }
-.pkh-vmap .vmap-room .team { margin-left: 6px; padding: 0 5px; border-radius: 8px; background: rgba(255, 200, 110, 0.2); font-size: 10.5px; }
+.pkh-vmap .vmap-room .team { margin-left: 6px; padding: 0 5px; border-radius: 8px; background: rgba(255, 200, 110, 0.2); font-size: calc(var(--font-size-16, 16px) * 0.65625); }

@@ -2,7 +2,7 @@ import { MAX_FACES, MODULE_ID, SimpleWindow, TABLE_EDITION, displayName, esc, fa
 import { gmPortraitActor, pinnedActors, portraitSrc, setFace, sheetPortraitSrc, voiceRoomUsers } from "./portraits.mjs";
 import { FRAME_DEFAULT, ZOOM_MAX, ZOOM_MIN, bindFrameEditor, fitPreview, frameOf, isPlain } from "./portrait-frame.mjs";
 import { canEditSlots } from "./slots.mjs";
-import { featureOn, healthChanged, healthPercent } from "./systems.mjs";
+import { healthChanged, healthPercent } from "./systems.mjs";
 import { rutzSetting } from "./rutz-editions.mjs";
 import { settingsHubTool } from "./rutz-settings-hub.mjs";
 
@@ -35,10 +35,9 @@ function registerToolkitTab() {
     tools.pkhHome = { name: "pkhHome", title: t("Toolkit.Home"), icon: "fa-solid fa-arrow-pointer", order: order++, onChange: () => {} };
     add("pkhPortraits", t("Toolkit.Portraits"), "fa-solid fa-users-rectangle", () => openPortraitManager(), game.user.isGM);
     add("pkhFaces", t("Toolkit.Faces"), "fa-solid fa-masks-theater", () => openFaces(), !game.user.isGM);
-    // PF2e-only tools show when their part of the HUD runs (not in the Discord Table). Roll requests are on the HUD bar; reaction settings and the voice link are in the settings window.
+    // PF2e-only tools show when their part of the HUD runs (not in the Discord Table). Roll requests, 파티 굴림 and 지식 답하기 are on the HUD bar
+    // (GM; game.pf2eKrHud.groupCheck / recall for macros); reaction settings and the voice link are in the settings window.
     add("pkhPalette", t("Toolkit.Palette"), "fa-solid fa-table-cells", () => game.pkhPalette?.toggle?.(), game.user.isGM && !TABLE_EDITION);
-    add("pkhGroupCheck", t("Toolkit.GroupCheck"), "fa-solid fa-people-group", () => game.pf2eKrHud?.groupCheck?.(), game.user.isGM && !TABLE_EDITION && featureOn("groupCheck"));
-    add("pkhRecall", t("Recall.Title"), "fa-solid fa-brain", () => game.pf2eKrHud?.recall?.(), game.user.isGM && !TABLE_EDITION && featureOn("recall"));
     for (const tool of extraTools) add(tool.name, tool.title ?? tool.name, tool.icon ?? "fa-solid fa-star", tool.onChange ?? (() => {}), tool.visible ?? true);
     // one button for the settings windows of every Rutz module that is on (the same tool the other modules add)
     const hub = settingsHubTool(90);
@@ -58,16 +57,19 @@ function registerToolkitTab() {
   });
 }
 
-/** 공유 노트 and 귓속말 go under Foundry's token controls so they show without opening a tab, in the shape PF2e uses for its clock button: `controls.tokens.tools.worldClock = { ..., button: true, onChange }` with `order: Object.keys(controls.tokens.tools).length`. */
+/** 귓속말 goes under Foundry's token controls so it shows without opening a tab (공유 노트 into the Rutz toolkit tab), in the shape PF2e uses for its clock button: `controls.tokens.tools.worldClock = { ..., button: true, onChange }` with `order: Object.keys(controls.tokens.tools).length`. */
 export function addTokenTools(controls) {
   const group = controls?.tokens?.tools ? controls.tokens : controls?.rutzToolkit;   // no token group: keep them in the tab
   if (!group) return;
   group.tools ??= {};
-  const add = (name, title, icon, onChange) => {
-    group.tools[name] = { name, title, icon, order: Object.keys(group.tools).length, button: true, visible: true, onChange };
+  const add = (g, name, title, icon, onChange) => {
+    g.tools ??= {};
+    g.tools[name] = { name, title, icon, order: Object.keys(g.tools).length, button: true, visible: true, onChange };
   };
-  add("pkhNotes", t("Toolkit.Notes"), "fa-solid fa-book", () => game.pkhPanels?.notes?.());
-  add("pkhWhisper", t("Toolkit.Whisper"), "fa-solid fa-user-secret", () => game.pkhPanels?.whisper?.());
+  add(group, "pkhWhisper", t("Toolkit.Whisper"), "fa-solid fa-user-secret", () => game.pkhPanels?.whisper?.());
+  // 공유 노트 is opened less often: it sits in the Rutz toolkit tab (12-13); its place under the token controls went to
+  // Camp Cooking's 야영 요리, which is used every session
+  add(controls?.rutzToolkit ?? group, "pkhNotes", t("Toolkit.Notes"), "fa-solid fa-book", () => game.pkhPanels?.notes?.());
 }
 
 /* Unified portrait manager (GM) */
@@ -141,7 +143,7 @@ export function openPortraitManager() {
       ${old ? `<div class="pkh-pm-old">${t("Portraits.Manager.OldSeats")}<button type="button" data-act="auto">${t("Portraits.Manager.ClearOld")}</button></div>` : ""}
       <h3>${t("Portraits.Manager.Layout")}</h3>
       <div class="pkh-seat-buttons">
-        <button type="button" data-act="layout"><i class="fa-solid fa-arrows-up-down-left-right"></i> ${t(editing ? "Portraits.Manager.LockLayout" : "Portraits.Manager.EditLayout")}</button>
+        <button type="button" data-act="layout" data-tooltip="${esc(t("Portraits.Manager.EditLayoutTip"))}"><i class="fa-solid fa-arrows-up-down-left-right"></i> ${t(editing ? "Portraits.Manager.LockLayout" : "Portraits.Manager.EditLayout")}</button>
         <button type="button" data-act="reset"><i class="fa-solid fa-border-all"></i> ${t("Portraits.Manager.Reset")}</button>
       </div>
     </div>`;
