@@ -1775,6 +1775,7 @@
       "Title": "파티 굴림",
       "Name": "제목 (선택)",
       "Skills": "기술",
+      "Lores": "로어",
       "ShowDc": "DC 공개",
       "HiddenDc": "DC 비공개",
       "LevelDc": "Lv {lv}",

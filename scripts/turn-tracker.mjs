@@ -95,6 +95,31 @@ export function portraitOf(c) {
   return [own, actorImg, tokenImg].find(usable) ?? [actorImg, tokenImg].find(src => src && !VIDEO.test(src)) ?? "icons/svg/mystery-man.svg";
 }
 
+/** Hit Points left, or null when the actor has none to count. */
+function hpValue(actor) {
+  const v = Number(healthOf(actor)?.value);
+  return Number.isFinite(v) ? v : null;
+}
+
+/** This combatant stands for this very actor (an unlinked token's own copy, not every token of the same actor). */
+export function combatantOf(c, actor) {
+  if (!c || !actor) return false;
+  if (actor.isToken) return !!actor.token && c.tokenId === actor.token.id;
+  return c.actor === actor || (c.actorId === actor.id && c.token?.actorLink !== false);
+}
+
+/** Above 0 HP but still marked dead or defeated in this encounter: take the marks off. */
+export async function reviveHealed(actor, combat) {
+  if (!actor || !(hpValue(actor) > 0)) return false;
+  const dead = globalThis.CONFIG?.specialStatusEffects?.DEFEATED ?? "dead";
+  let changed = false;
+  for (const c of combat?.combatants ?? []) {
+    if (combatantOf(c, actor) && c.defeated) { await c.update({ defeated: false }); changed = true; }
+  }
+  if (actor.statuses?.has?.(dead)) { await actor.toggleStatusEffect?.(dead, { active: false, overlay: true }); changed = true; }
+  return changed;
+}
+
 /**
  * alive — fighting (also: back above 0 HP after being knocked out)
  * down  — at 0 HP but not dead: dying / unconscious (shown half grey)
@@ -732,6 +757,19 @@ export function initTurnTracker() {
   for (const hook of ["createItem", "deleteItem", "createActiveEffect", "deleteActiveEffect"]) {
     Hooks.on(hook, doc => { if (inCombat(doc.parent)) redraw(); });
   }
+
+  // Healed back above 0 HP: the dead mark comes off (GM side). PF2e means to do this itself, but healing through its
+  // damage buttons starts two clean-ups at once that each flip the "dead" status, so it often ends up back on.
+  const lastHp = new Map();
+  Hooks.on("updateActor", (actor, changes, options) => {
+    if (!healthChanged(changes)) return;
+    const now = hpValue(actor), was = lastHp.get(actor.uuid);
+    lastHp.set(actor.uuid, now);
+    if (!game.users.activeGM?.isSelf || !tracker.combat || !(now > 0)) return;
+    if (!((was !== undefined && was !== null && was <= 0) || Number(options?.damageTaken) < 0)) return;
+    // after both of PF2e's clean-ups have run; the second pass catches a late one
+    for (const ms of [700, 2000]) setTimeout(() => reviveHealed(actor, tracker.combat).catch(e => console.warn(`${MODULE_ID} | revive`, e)), ms);
+  });
 
   // Token changes matter only for what the strip shows: image, name, visibility, side.
   Hooks.on("updateToken", (token, changes) => {

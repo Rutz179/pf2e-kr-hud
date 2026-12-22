@@ -1,5 +1,6 @@
 import { MODULE_ID, SimpleWindow, displayName, esc, readDragData, setting, t } from "./shared.mjs";
 import { combatantFor, itemActionCost, turnKey } from "./economy.mjs";
+import { foldKeyOf } from "./chat-fold.mjs";
 
 /*
  * 전투 경험치 (a dynamic-level house rule)
@@ -110,6 +111,25 @@ function itemOf(message) {
   try { return message?.item ?? null; } catch (_) { return null; }
 }
 
+/** The action behind a card with no item flag: an action with a self-effect used from the sheet (its item on the speaker),
+ *  or PF2e's short action line such as Raise a Shield ({ slug, name } from its title). Null otherwise. */
+export function actionOf(message) {
+  const ctx = message?.flags?.pf2e?.context ?? null;
+  if (ctx?.type === "self-effect" && ctx.item) {
+    const item = speakerOf(message)?.items?.get?.(ctx.item) ?? null;
+    if (item) return item;
+  }
+  let key = null;
+  try { key = foldKeyOf(message); } catch (_) { key = null; }
+  if (!key || key.kind === "item") return null;
+  return { slug: key.key.slice(key.key.indexOf("|") + 1), name: key.name ?? "" };
+}
+
+/** Raise a Shield, by slug or by its title in English or Korean. */
+export function isRaiseShield(action) {
+  return action?.slug === "raise-a-shield" || /^(raise a shield|방패\s*(들기|올리기))$/i.test(String(action?.name ?? action?.slug ?? "").trim());
+}
+
 /** A guardian-trait action/reaction, or a champion-trait reaction. */
 function isGuarding(message) {
   const item = itemOf(message);
@@ -156,7 +176,14 @@ function classifyUse(message) {
   // The spell card itself, not its rolls, and only a real cast: PF2e posts the same card to ask about a spell and adds this roll option only when it is cast (actualCast).
   if (pf2e.casting && pf2e.origin?.type === "spell" && (!ctx || ctx.type === "spell-cast")
     && (pf2e.origin.rollOptions ?? []).includes(CAST_OPTION)) out.base = true;
-  if (!ctx) return out;
+  // An action with a self-effect used from the sheet (a stance, Raise a Shield on some sheets): by its action cost, as above.
+  // PF2e's short action line counts only for Raise a Shield (an action spent on defence; grips and the like give nothing).
+  if (!ctx || ctx.type === "self-effect") {
+    const action = actionOf(message);
+    if (action && typeof action.system === "object") { if (itemActionCost(action) > 0 || action.system?.actionType?.value === "reaction") out.base = true; }
+    else if (isRaiseShield(action)) out.base = true;
+  }
+  if (!ctx || ctx.type === "self-effect") return out;
   if (ctx.type === "damage-roll") {
     out.damage = ctx.target ? { actor: ctx.target.actor ?? null, token: ctx.target.token ?? null } : null;
     return out;
@@ -226,8 +253,8 @@ const included = new Map();
  */
 export function applyExceptions(message, info, actorId, turn = turnKey(), list = exceptions()) {
   const ctx = message?.flags?.pf2e?.context ?? null;
-  if (!ctx) {
-    const item = itemOf(message);
+  if (!ctx || ctx.type === "self-effect") {
+    const item = itemOf(message) ?? actionOf(message);
     const ex = item ? exceptionFor(item, list) : null;
     if (info.base || ex) included.delete(actorId);   // a new action: what the last one still had open is over
     if (!ex) return info;

@@ -182,6 +182,18 @@ export function skillChoices() {
   return [{ slug: "perception", label: t("Hud.Perception") }, ...skills];
 }
 
+/** The Lores the given PCs have (PF2e keeps them on actor.skills with lore: true), once per slug, by name. */
+export function loreChoices(actors) {
+  const out = new Map();
+  for (const a of actors ?? []) {
+    for (const s of Object.values(a?.skills ?? {})) {
+      if (!s?.lore || !s.slug || out.has(s.slug)) continue;
+      out.set(s.slug, { slug: s.slug, label: String(localizeMaybe(s.label) || s.slug) });
+    }
+  }
+  return [...out.values()].sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+}
+
 function skillLabel(slug, list = skillChoices()) {
   return list.find(s => s.slug === slug)?.label ?? slug;
 }
@@ -202,7 +214,7 @@ export function cardHtml(data) {
   const s = summary(data);
   const done = data.done;
   const list = skillChoices();
-  const label = slug => skillLabel(slug, list);
+  const label = slug => data.labels?.[slug] ?? skillLabel(slug, list);
   // A row with what was rolled opens on a click (wireCard draws the details for each viewer: the DC only where it is shown).
   const rolls = (data.rolls ?? []).map(r => `<li class="d${r.degree}${r.res ? " has-res" : ""}" data-id="${esc(r.id)}">
       <span class="who">${r.res ? `<i class="fa-solid fa-caret-right pkh-gc-caret"></i>` : ""}${esc(r.name)}</span><span class="skill">${esc(label(r.skill))}</span>
@@ -660,7 +672,10 @@ function setupHtml() {
   const ids = new Set(setup.ids);
   const skills = new Set(setup.skills);
   const dc = setup.dc ?? levelInfo()?.dc ?? LEVEL_DC[1];
-  const chips = skillChoices().map(s => `<button type="button" class="chip${skills.has(s.slug) ? " on" : ""}" data-skill="${esc(s.slug)}">${esc(s.label)}</button>`).join("");
+  const chip = s => `<button type="button" class="chip${skills.has(s.slug) ? " on" : ""}" data-skill="${esc(s.slug)}">${esc(s.label)}</button>`;
+  const chips = skillChoices().map(chip).join("");
+  // Lores: those of the party's PCs (a PC without the chosen Lore rolls one of the other skills on the card).
+  const lores = loreChoices(pcs).map(chip).join("");
   const people = pcs.length
     ? pcs.map(a => `<label><input type="checkbox" data-id="${a.id}"${ids.has(a.id) ? " checked" : ""}> ${esc(displayName(a.name))}</label>`).join("")
     : `<p class="hint">${esc(t("Group.NoPcs"))}</p>`;
@@ -670,6 +685,7 @@ function setupHtml() {
   return `<div class="pkh-gc-setup"><div class="pkh-win-body">
     <input type="text" name="title" maxlength="80" value="${esc(setup.title)}" placeholder="${esc(t("Group.Name"))}">
     <div><h4>${esc(t("Group.Skills"))}</h4><div class="pkh-gc-chips">${chips}</div></div>
+    ${lores ? `<div><h4>${esc(t("Group.Lores"))}</h4><div class="pkh-gc-chips">${lores}</div></div>` : ""}
     <div class="row">
       <label>DC <input type="number" name="dc" min="1" max="60" value="${dc}"></label>
       <span class="quick">${quickHtml()}</span>
@@ -695,7 +711,9 @@ function refreshDerived(root) {
 
 async function start(root, app) {
   const ids = chosen().map(a => a.id);
-  const skills = skillChoices().map(s => s.slug).filter(slug => setup.skills.includes(slug));
+  const lores = loreChoices(candidates());
+  const skills = [...skillChoices(), ...lores].map(s => s.slug).filter(slug => setup.skills.includes(slug));
+  const labels = Object.fromEntries(lores.filter(l => skills.includes(l.slug)).map(l => [l.slug, l.label]));
   const dc = Math.round(Number(root.querySelector("[name=dc]").value) || 0);
   if (!skills.length) return ui.notifications.warn(`Rutz's HUD | ${t("Group.Notify.NeedSkill")}`);
   if (!ids.length) return ui.notifications.warn(`Rutz's HUD | ${t("Group.Notify.NeedPeople")}`);
@@ -703,7 +721,7 @@ async function start(root, app) {
   const typed = Math.round(Number(setup.target) || 0);
   const texts = Object.fromEntries(TIERS.map(tier => [tier, String(setup.texts[tier] ?? "").trim()]).filter(([, v]) => v));
   const data = {
-    title: setup.title.trim(), skills, dc, showDc: !!setup.showDc,
+    title: setup.title.trim(), skills, ...(Object.keys(labels).length ? { labels } : {}), dc, showDc: !!setup.showDc,
     target: typed > 0 ? typed : targetFor(ids.length), ids, rolls: [], texts, done: null
   };
   await ChatMessage.create({ speaker: { alias: t("Group.Title") }, content: cardHtml(data), flags: { [MODULE_ID]: { [FLAG]: data } } });
