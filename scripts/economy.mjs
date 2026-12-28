@@ -66,7 +66,8 @@ function messageIsFrom(message, actor) {
   return sp.actor === actor.id;
 }
 
-function hasAttackTrait(ctx) {
+/** Does this check's context carry the attack trait (Strike, spell attack, Grapple, Trip …)? */
+export function hasAttackTrait(ctx) {
   const traits = (ctx?.traits ?? []).map(t => t?.name ?? t);
   return traits.includes("attack") || (ctx?.options ?? []).includes("trait:attack");
 }

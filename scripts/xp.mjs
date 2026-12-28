@@ -1,5 +1,5 @@
 import { MODULE_ID, SimpleWindow, displayName, esc, readDragData, setting, t } from "./shared.mjs";
-import { combatantFor, itemActionCost, turnKey } from "./economy.mjs";
+import { combatantFor, hasAttackTrait, itemActionCost, turnKey } from "./economy.mjs";
 import { foldKeyOf } from "./chat-fold.mjs";
 
 /*
@@ -11,8 +11,9 @@ import { foldKeyOf } from "./chat-fold.mjs";
  *     막타      the PC whose damage dropped an enemy to 0 HP: whose item PF2e's "takes N damage" line names (so an area or save spell counts),
  *               else the last PC to roll damage with that enemy as its target
  * - A failed check gives no 기본 행동 (nor support for Aid).
- * - 예외 목록 (the GM's, world setting xpExceptions; its own window): an action whose card gives no 기본 행동, and / or whose Strikes are part of it —
- *   the next N Strikes of that PC in the same turn give no 기본 행동 (Hunted Shot, Flurry of Blows: one action, two Strikes). 대성공 and 막타 are untouched.
+ * - 예외 목록 (the GM's, world setting xpExceptions; its own window): an action whose card gives no 기본 행동, and / or whose attacks are part of it —
+ *   the next N checks with the attack trait of that PC in the same turn give no 기본 행동 (Flurry of Blows: one action, two Strikes; Slam Down: a Strike and a Trip).
+ *   대성공 and 막타 are untouched.
  * - The cap (per PC x PCs) is only a reference line; what is left under it is shared equally at the end (경험치 기준 → 남은 캡 나누기).
  * - Scoring runs on the active GM's client and is written to the combat (flags.<module>.xp), so every screen can float "+5 XP".
  * - Each award is logged for the panel's 기록 tab.
@@ -210,18 +211,50 @@ function classifyUse(message) {
 /* the exception list */
 
 const STRIKES_MAX = 3;
+const CHECKS = new Set(["attack-roll", "spell-attack-roll", "skill-check", "perception-check", "check"]);
 const EN_COUNT = { two: 2, three: 3, four: 4, 2: 2, 3: 3, 4: 4 };
 const KO_COUNT = { 두: 2, 세: 3, 네: 4, 2: 2, 3: 3, 4: 4 };
 
-/** How many Strikes an action's text says it makes: "two Strikes" / "타격을 두 번" → 2; a Strike with no number → 1; none → 0. Only a first guess for a new entry of the list. */
+/** How many Strikes an action's text says it makes: "two Strikes" / "공격을 두 번" (older texts: "타격을 두 번") → 2; a Strike with no number → 1; none → 0. */
 export function guessStrikes(text) {
-  const plain = String(text ?? "").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").toLowerCase();
+  const plain = String(text ?? "").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").toLowerCase().replace(/reactive strikes?|반응 공격/g, " ");
   const en = /\b(two|three|four|[2-4])\b[^.]{0,40}\bstrikes\b/.exec(plain);
   if (en) return Math.min(STRIKES_MAX, EN_COUNT[en[1]]);
   if (/\bstrikes?\b[^.]{0,20}\btwice\b/.test(plain)) return 2;
-  const ko = /(두|세|네|[2-4])\s*(?:번|회|차례|연속)[^.。]{0,25}타격/.exec(plain) ?? /타격[^.。]{0,25}?(두|세|네|[2-4])\s*(?:번|회|차례)/.exec(plain);
+  // Strike is 공격 in Korean now (타격 before): "공격 굴림", "공격 특성", "다중 공격 페널티 …" and "주문 공격" are not Strikes
+  const kt = plain.replace(/다중 공격 페널티[^.。]*/g, " ").replace(/(?:주문|측면) 공격|공격 (?:굴림|특성|수정자|보너스|역할)|공격적/g, " ");
+  const ko = /(두|세|네|[2-4])\s*(?:번|회|차례|연속)[^.。]{0,25}(?:타격|공격)/.exec(kt) ?? /(?:타격|공격)[^.。]{0,25}?(두|세|네|[2-4])\s*(?:번|회|차례)/.exec(kt);
   if (ko) return Math.min(STRIKES_MAX, KO_COUNT[ko[1]]);
-  return /\bstrikes?\b|타격/.test(plain) ? 1 : 0;
+  return /\bstrikes?\b/.test(plain) || /타격(?! ?피해)|공격(?:을|합|하|한|으로)/.test(kt) ? 1 : 0;
+}
+
+// Basic actions with the attack trait, for a slug PF2e's own list does not know. Escape is skipped everywhere: a link to it is the target's way out.
+const ATTACK_ACTIONS = new Set(["disarm", "force-open", "grapple", "reposition", "shove", "trip"]);
+const NOT_COUNTED = new Set(["escape", "strike"]);
+const NOT_COUNTED_IDS = new Set(["SkZAQRkLLkmBQNB9", "VjxZFuUXrCU94MWR"]);
+const traitList = traits => [...(traits ?? [])].map(x => x?.name ?? x?.value ?? x);
+
+/** Does a description link an action that has the attack trait (Grapple, Trip …)? "[[/act trip]]" is asked of PF2e's action list, "@UUID[…]" of the item itself. Strike is read from the text. */
+export async function linksAttack(text) {
+  const raw = String(text ?? "");
+  for (const [, slug] of raw.matchAll(/\[\[\/act ([\w-]+)/g)) {
+    if (NOT_COUNTED.has(slug)) continue;
+    const traits = traitList(game.pf2e?.actions?.get?.(slug)?.traits);
+    if (traits.length ? traits.includes("attack") : ATTACK_ACTIONS.has(slug)) return true;
+  }
+  for (const [, uuid, id] of raw.matchAll(/@UUID\[(Compendium\.pf2e\.actionspf2e\.(?:Item\.)?(\w+))\]/g)) {
+    if (NOT_COUNTED_IDS.has(id)) continue;
+    const item = await fromUuid(uuid).catch(() => null);
+    if (traitList(item?.system?.traits?.value).includes("attack")) return true;
+  }
+  return false;
+}
+
+/** The first guess for a new entry: the Strikes its text makes, one more when it also links an action with the attack trait, and at least one when the item has the trait itself. */
+export async function guessAttacks(item) {
+  const text = item?.system?.description?.value ?? "";
+  const own = traitList(item?.system?.traits?.value).includes("attack") ? 1 : 0;
+  return Math.min(STRIKES_MAX, Math.max(own, guessStrikes(text) + (await linksAttack(text) ? 1 : 0)));
 }
 
 /** What names an item in the list: its compendium source (else its own uuid), its slug and its name. */
@@ -231,7 +264,7 @@ export function itemKey(item) {
   return { uuid: typeof uuid === "string" ? uuid : null, slug: typeof slug === "string" && slug ? slug : null, name: String(item?.name ?? "") };
 }
 
-/** The list as stored: [{ uuid, slug, name, img, card (false: the card gives no 기본 행동), strikes (0–3 Strikes that are part of it) }]. */
+/** The list as stored: [{ uuid, slug, name, img, card (false: the card gives no 기본 행동), strikes (0–3 checks with the attack trait that are part of it) }]. */
 export function exceptions(list = setting("xpExceptions", [])) {
   return (Array.isArray(list) ? list : []).filter(e => e && (e.uuid || e.slug || e.name))
     .map(e => ({ uuid: e.uuid ?? null, slug: e.slug ?? null, name: String(e.name ?? ""), img: e.img ?? "", card: e.card !== false, strikes: Math.max(0, Math.min(STRIKES_MAX, Math.round(Number(e.strikes) || 0))) }));
@@ -244,12 +277,12 @@ export function exceptionFor(item, list = exceptions()) {
   return list.find(e => e.uuid && k.uuid && e.uuid === k.uuid) ?? list.find(e => e.slug && k.slug && e.slug === k.slug) ?? list.find(e => e.name && e.name === k.name) ?? null;
 }
 
-/** Strikes that are part of the action a PC just used: actor id → { turn, left }. */
+/** Attacks that are part of the action a PC just used: actor id → { turn, left }. */
 const included = new Map();
 
 /**
- * The list's say on a message already classified (info is changed in place): a listed action's card may give no 기본 행동, and opens its count of Strikes;
- * a Strike inside that count gives none. Another action of that PC, or another turn, closes the count.
+ * The list's say on a message already classified (info is changed in place): a listed action's card may give no 기본 행동, and opens its count of attacks;
+ * a check with the attack trait (Strike, spell attack, Grapple, Trip …) inside that count gives none. Another action of that PC, or another turn, closes the count.
  */
 export function applyExceptions(message, info, actorId, turn = turnKey(), list = exceptions()) {
   const ctx = message?.flags?.pf2e?.context ?? null;
@@ -262,7 +295,7 @@ export function applyExceptions(message, info, actorId, turn = turnKey(), list =
     if (ex.strikes > 0) included.set(actorId, { turn, left: ex.strikes });
     return info;
   }
-  if (ctx.type !== "attack-roll" || ctx.isReroll) return info;
+  if (ctx.isReroll || !CHECKS.has(ctx.type) || !(ctx.type === "attack-roll" || hasAttackTrait(ctx))) return info;
   const open = included.get(actorId);
   if (!open) return info;
   if (open.turn !== turn) { included.delete(actorId); return info; }
@@ -944,7 +977,7 @@ export function openAward({ actors = null, give = {}, note = "", combat = null }
 }
 
 /** API (game.pf2eKrHud.xp): the panel during a scored fight, else the award window. Also game.pf2eKrHud.xp.willAward(combat). */
-/* 예외 목록: the GM's window. Drop an action or feat on it; per line: does its card give 기본 행동, and how many Strikes are part of it. Saved as it changes. */
+/* 예외 목록: the GM's window. Drop an action or feat on it; per line: does its card give 기본 행동, and how many attacks are part of it. Saved as it changes. */
 
 let exWindow = null;
 
@@ -968,13 +1001,13 @@ async function saveExceptions(list) {
   await game.settings.set(MODULE_ID, "xpExceptions", exceptions(list));
 }
 
-/** A dropped item as a new line (its Strikes guessed from its text); one already listed moves to the end as it is. */
+/** A dropped item as a new line (its attacks guessed by guessAttacks); one already listed moves to the end as it is. */
 export async function addException(item) {
   if (!item || item.documentName !== "Item" || !item.name) return null;
   const k = itemKey(item);
   const list = exceptions();
   const old = exceptionFor(item, list);
-  const entry = old ?? { ...k, img: item.img ?? "", card: true, strikes: guessStrikes(item.system?.description?.value ?? "") };
+  const entry = old ?? { ...k, img: item.img ?? "", card: true, strikes: await guessAttacks(item) };
   await saveExceptions([...list.filter(e => e !== old), entry]);
   return entry;
 }

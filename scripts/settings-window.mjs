@@ -31,7 +31,7 @@ export const TABS = [
       { title: "SettingsWindow.Sections.CoreUi", keys: ["hudHideCoreHotbar", "hudHideEffectsPanel", ...(TABLE_EDITION ? [] : ["windowMinButton"])] },
       { title: "SettingsWindow.Sections.Reactions", keys: ["reactionChecker", "reactionCombatOnly", "reactionGmCopy", "reactionPopup", "reactionPopupGM", "reactionPreAsk", "contingencyPrompt"] },
       { title: "SettingsWindow.Sections.Sustain", keys: ["sustainChecker"] },
-      { title: "SettingsWindow.Sections.BulkDamage", keys: ["bulkDamage"] },
+      { title: "SettingsWindow.Sections.BulkDamage", keys: ["bulkDamage", "timedCondition", "spellstrikeTracker"] },
       { title: "SettingsWindow.Sections.Cover", keys: ["coverRounds", "coverEndOnMove", "coverEndOnAttack"] },
       { title: "SettingsWindow.Sections.Elevation", keys: ["elevRangedStep", "elevRangedMax", "elevRangedUp"] }
     ],

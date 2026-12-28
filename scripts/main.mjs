@@ -19,6 +19,8 @@ import { installCalmTooltips } from "./tips.mjs";
 import { initChatTrim, registerChatTrimSettings } from "./chat-trim.mjs";
 import { initChatFold, registerChatFoldSettings } from "./chat-fold.mjs";
 import { initBulkDamage, registerBulkDamageSettings } from "./bulk-damage.mjs";
+import { initTimedCondition, registerTimedConditionSettings } from "./timed-condition.mjs";
+import { initSpellstrike, registerSpellstrikeSettings } from "./spellstrike.mjs";
 import { initSustain, registerSustainSettings } from "./sustain.mjs";
 import { initSkills, registerSkillsSettings } from "./skills.mjs";
 import { initBrowserLegacy, registerBrowserLegacySettings, restoreAfterKr } from "./browser-legacy.mjs";
@@ -144,6 +146,8 @@ Hooks.once("init", () => {
   registerChatEditSettings();
   initChatEdit();            // render hooks, so lines drawn at start-up get their pen and label too
   if (on("bulkDamage")) registerBulkDamageSettings();
+  if (on("timedCondition")) registerTimedConditionSettings();
+  if (on("spellstrikeTracker")) registerSpellstrikeSettings();
   if (on("cover")) registerCoverSettings();
   if (on("elevation")) registerElevationSettings();
   if (on("sustain")) registerSustainSettings();
@@ -196,6 +200,8 @@ Hooks.once("ready", () => {
   initChatTrim();
   initNotesJournal();
   initBulkDamage();
+  initTimedCondition();
+  initSpellstrike();
   initSustain();
   initXp();
   initGroupCheck();

@@ -33,7 +33,7 @@
         "VoiceBridge": "디스코드 ↔ Foundry 사용자 연결",
         "Diag": "진단 창 열기",
         "PolyglotLangs": "Polyglot 언어 고르기",
-        "ReactionConfig": "반응 설정 (선택한 캐릭터)",
+        "ReactionConfig": "반응 행동 설정 (선택한 캐릭터)",
         "XpExceptions": "경험치 예외 목록"
       },
       "Sections": {
@@ -44,7 +44,7 @@
         "SlotCard": "퀵슬롯 설명 카드",
         "Behaviour": "동작",
         "CoreUi": "Foundry·PF2e 기본 UI",
-        "Reactions": "반응(리액션) 알림",
+        "Reactions": "반응 행동 알림",
         "Sustain": "지속 주문",
         "Xp": "전투 경험치",
         "BulkDamage": "피해 적용 (PF2e Toolbelt)",
@@ -98,6 +98,14 @@
         "Name": "채팅 초상화 정리 (NPC는 원형 토큰)",
         "Hint": "토큰 링 NPC를 맵처럼 원형 토큰으로 보여 줍니다."
       },
+      "spellstrikeTracker": {
+        "Name": "스펠스트라이크 소진 표시 (메이거스)",
+        "Hint": "스펠스트라이크 카드를 올리면 소진 효과를 붙이고, 집중 주문을 시전하면 지웁니다."
+      },
+      "timedCondition": {
+        "Name": "주문 카드: '기간 있는 상태' 버튼",
+        "Hint": "주문 카드에서 상태를 기간과 함께 대상에게 겁니다(GM)."
+      },
       "bulkDamage": {
         "Name": "피해 카드: '모두 적용' 버튼 (PF2e Toolbelt)",
         "Hint": "Toolbelt 대상 모두에게 내성 결과대로 피해를 한 번에 줍니다(GM)."
@@ -146,12 +154,12 @@
         "Hint": "효과 아이콘에 남은 시간을 테두리와 짧은 글자로 표시합니다."
       },
       "hudReactionPip": {
-        "Name": "행동 칸 옆에 반응 표시",
-        "Hint": "전투 중 행동 점 옆에 반응(↩) 점을 보여 줍니다."
+        "Name": "행동 칸 옆에 반응 행동 표시",
+        "Hint": "전투 중 행동 점 옆에 반응 행동(↩) 점을 보여 줍니다."
       },
       "hudSaveCard": {
         "Name": "내성 굴림 시 DC 카드도 올리기",
-        "Hint": "HUD에서 내성을 굴리면 DC(10+수정치) 카드도 올립니다."
+        "Hint": "HUD에서 내성을 굴리면 DC(10+수정자) 카드도 올립니다."
       },
       "hudRows": {
         "Name": "퀵슬롯 줄 수",
@@ -175,7 +183,7 @@
       },
       "hudNpcAutoFill": {
         "Name": "NPC 퀵슬롯 자동 채우기",
-        "Hint": "GM이 빈 NPC를 처음 선택하면 공격 → 액션 → 주문 순으로 채웁니다."
+        "Hint": "GM이 빈 NPC를 처음 선택하면 공격 → 행동 → 주문 순으로 채웁니다."
       },
       "hudSlotCard": {
         "Name": "퀵슬롯 설명 카드",
@@ -260,22 +268,22 @@
         "Name": "체력 상태: 0일 때"
       },
       "reactionChecker": {
-        "Name": "반응(리액션) 알림",
-        "Hint": "반응을 쓸 수 있을 때 그 캐릭터의 플레이어와 GM에게 알립니다."
+        "Name": "반응 행동 알림",
+        "Hint": "반응 행동을 쓸 수 있을 때 그 캐릭터의 플레이어와 GM에게 알립니다."
       },
       "reactionCombatOnly": {
-        "Name": "반응 알림은 전투 중에만"
+        "Name": "반응 행동 알림은 전투 중에만"
       },
       "reactionPopup": {
-        "Name": "반응 알림 팝업",
+        "Name": "반응 행동 알림 팝업",
         "Hint": "채팅 카드와 함께 화면 위에 작은 선택 창을 30초간 띄웁니다."
       },
       "reactionGmCopy": {
-        "Name": "PC 리액션도 GM 카드에 모으기",
+        "Name": "PC 반응 행동도 GM 카드에 모으기",
         "Hint": "꺼 두어도 GM은 PC 카드를 보고 누를 수 있습니다."
       },
       "reactionPopupGM": {
-        "Name": "GM에게도 반응 팝업",
+        "Name": "GM에게도 반응 행동 팝업",
         "Hint": "끄면 GM은 채팅 카드로만 받습니다."
       },
       "reactionPreAsk": {
@@ -538,20 +546,52 @@
         "Hint": "끄면(기본) 낮은 곳에서 쏴도 그대로."
       },
       "reactionConfigMenu": {
-        "Name": "반응 설정",
-        "Label": "반응 설정",
-        "Hint": "선택한 토큰(없으면 HUD 캐릭터)의 반응 설정을 엽니다."
+        "Name": "반응 행동 설정",
+        "Label": "반응 행동 설정",
+        "Hint": "선택한 토큰(없으면 HUD 캐릭터)의 반응 행동 설정을 엽니다."
       },
       "xpExceptionsMenu": {
         "Name": "경험치 예외 목록",
         "Label": "경험치 예외 목록",
-        "Hint": "기본 행동 XP를 주지 않을 행동과, 행동에 딸린 타격 수를 정합니다."
+        "Hint": "기본 행동 XP를 주지 않을 행동과, 행동에 딸린 공격 수를 정합니다."
       }
     },
     "Lore": {
-      "BadName": "올바른 지식 이름을 입력하세요.",
-      "NoCheck": "이 캐릭터의 지식 판정을 찾지 못했습니다. 시트의 지식 항목을 확인하세요.",
-      "RollFailed": "지식 굴림에 실패했습니다. 시트에서 다시 확인하세요."
+      "BadName": "올바른 로어 이름을 입력하세요.",
+      "NoCheck": "이 캐릭터의 로어 판정을 찾지 못했습니다. 시트의 로어 항목을 확인하세요.",
+      "RollFailed": "로어 굴림에 실패했습니다. 시트에서 다시 확인하세요."
+    },
+    "Spellstrike": {
+      "Spent": "스펠스트라이크 소진 (재충전 필요)",
+      "Desc": "스펠스트라이크를 사용했습니다. 1행동으로 재충전하거나 집중 주문을 시전하면 다시 쓸 수 있습니다.",
+      "Recharge": "스펠스트라이크 재충전",
+      "Recharged": "{name}: 스펠스트라이크 재충전 완료",
+      "Ready": "{name}: 이미 쓸 수 있는 상태입니다."
+    },
+    "Timed": {
+      "Title": "기간 있는 상태",
+      "Button": "기간 있는 상태 걸기",
+      "Condition": "상태 · 값",
+      "Others": "다른 상태",
+      "Duration": "기간",
+      "Apply": "걸기",
+      "Cancel": "취소",
+      "NoTargets": "대상을 지정하거나 토큰을 선택하세요.",
+      "Done": "{n}명에게 걸었습니다.",
+      "None": "(상태 없음)",
+      "Persistent": "지속 피해",
+      "Resave": "차례 끝마다 내성",
+      "ResaveCard": "차례가 끝났습니다. 내성을 굴리세요.",
+      "End": "효과 끝내기",
+      "Ended": "끝냄",
+      "BadFormula": "지속 피해 식을 확인하세요. (예: 2d6)",
+      "Unit": {
+        "rounds": "라운드",
+        "minutes": "분",
+        "hours": "시간",
+        "days": "일",
+        "unlimited": "무기한"
+      }
     },
     "Bulk": {
       "Heal": "회복",
@@ -654,10 +694,10 @@
         "Empty": "등록된 예외가 없습니다.",
         "Card": "카드 XP",
         "CardTip": "끄면 이 행동의 카드는 기본 행동 XP를 주지 않습니다.",
-        "Strikes": "딸린 타격",
-        "StrikesTip": "이 행동 직후 같은 턴의 타격 N번은 기본 행동 XP 없음 (대성공·막타는 그대로).",
+        "Strikes": "딸린 공격",
+        "StrikesTip": "이 행동 직후 같은 턴의 공격 특성 굴림 N번(공격·주문 공격·붙잡기 등)은 기본 행동 XP 없음 (대성공·막타는 그대로).",
         "Remove": "목록에서 빼기",
-        "Note": "딸린 타격 수는 설명문에서 읽은 추정값입니다. 틀리면 고치세요.",
+        "Note": "딸린 공격 수는 설명문과 공격 특성을 읽은 추정값입니다. 틀리면 고치세요.",
         "NotItem": "아이템(행동·재주)만 놓을 수 있습니다."
       },
       "Why": {
@@ -678,13 +718,13 @@
       "MapChip": "{n}회 {value}",
       "Normal": "보통",
       "RollTip": "{skill} 판정 굴림",
-      "LoreLabel": "캐릭터의 지식",
+      "LoreLabel": "캐릭터의 로어",
       "Roll": "굴리기",
       "Title": "기술",
       "HideUntrained": "미훈련 행동 숨기기",
       "FollowOn": "켜짐 — 눌러서 끄기",
-      "FollowOff": "탐험 활동: 눌러서 효과 켜기",
-      "Lore": "지식 기술",
+      "FollowOff": "탐험 액션: 눌러서 효과 켜기",
+      "Lore": "로어 기술",
       "NoFollowEffect": "'전문가 따르기' 효과를 찾지 못했습니다."
     },
     "Time": {
@@ -744,7 +784,7 @@
         "MapPopup": "공격 선택"
       },
       "ApSource": {
-        "tracker": "액션 트래커와 연동",
+        "tracker": "행동 트래커와 연동",
         "chat": "채팅의 굴림으로 자동 계산",
         "manual": "수동"
       },
@@ -756,9 +796,9 @@
         "Help": "클릭 행동 사용 · 우클릭 되돌리기 · Shift+클릭 추가 행동 부여/회수"
       },
       "Rx": {
-        "Count": "반응 {left} / {max}",
+        "Count": "반응 행동 {left} / {max}",
         "Used": "이번 라운드에 사용함",
-        "Help": "클릭 반응 사용 · 우클릭 되돌리기 · 내 턴이 시작되면 돌아옵니다"
+        "Help": "클릭 반응 행동 사용 · 우클릭 되돌리기 · 내 턴이 시작되면 돌아옵니다"
       },
       "Ap": {
         "Count": "행동 {used} / {max}",
@@ -767,7 +807,7 @@
         "UndoAll": "우클릭: 이번 턴 전부 되돌리기"
       },
       "Slot": {
-        "EmptyTip": "클릭: 기술·액션 추가<br>또는 시트에서 끌어다 놓기",
+        "EmptyTip": "클릭: 기술·행동 추가<br>또는 시트에서 끌어다 놓기",
         "StrikeTip": "클릭하면 몇 번째 공격인지 고르는 창이 열립니다",
         "Auto": "자동 배치됨 (주입 아이템)"
       },
@@ -785,7 +825,7 @@
       },
       "AutoFill": "빈칸 자동 채우기",
       "RollRequest": "굴림 요청",
-      "AutoFillOrder": "공격 → 액션 → 주문 순",
+      "AutoFillOrder": "공격 → 행동 → 주문 순",
       "PagesTip": "휠로 페이지 넘기기",
       "SaveRoll": "{save} 내성 굴림",
       "SaveCardTip": "채팅에 {save} DC {dc} 카드도 함께 올립니다",
@@ -835,27 +875,27 @@
     },
     "Spell": {
       "Cantrip": "캔트립",
-      "NoFocus": "포커스 점수가 없습니다",
+      "NoFocus": "포커스 포인트가 없습니다",
       "Innate": "선천",
       "InnateUses": "선천 ({left}/{max})",
       "NoUsesToday": "오늘 쓸 횟수를 다 썼습니다",
-      "Rank": "{rank}랭크",
-      "PreparedUsed": "이 랭크에 준비한 것을 이미 썼습니다",
+      "Rank": "{rank}등급",
+      "PreparedUsed": "이 등급에 준비한 것을 이미 썼습니다",
       "NotPrepared": "준비 안 됨",
       "NotPreparedToday": "오늘 준비하지 않은 주문입니다",
-      "RankSlots": "{rank}랭크 ({value}/{max})",
-      "NoSlotsRank": "이 랭크의 슬롯이 없습니다",
+      "RankSlots": "{rank}등급 ({value}/{max})",
+      "NoSlotsRank": "이 등급의 슬롯이 없습니다",
       "NoSlots": "쓸 수 있는 슬롯이 없습니다",
       "CastFocus": "포커스 시전",
       "Cast": "시전",
       "Tip": {
-        "Focus": "포커스 점수 1점을 씁니다",
+        "Focus": "포커스 포인트 1점을 씁니다",
         "FocusCantrip": "포커스 캔트립 — 점수를 쓰지 않습니다",
         "Cantrip": "캔트립 — 아무것도 쓰지 않습니다",
         "Innate": "선천 주문 — 하루 횟수를 씁니다",
-        "Slot": "이 랭크의 주문 슬롯을 씁니다"
+        "Slot": "이 등급의 주문 슬롯을 씁니다"
       },
-      "ChatTip": "슬롯이나 집중 점수를 쓰지 않고 주문 카드만 올립니다",
+      "ChatTip": "슬롯이나 포커스 포인트를 쓰지 않고 주문 카드만 올립니다",
       "ToChat": "채팅으로 보내기",
       "DetailsTip": "이 주문의 창을 열어 전체 설명을 봅니다",
       "Ritual": "의식 주문은 캐릭터 시트의 주문 탭에서 진행하세요"
@@ -864,12 +904,12 @@
       "OneAction": "{n}행동",
       "Actions": "{n}행동",
       "ActionRange": "{from}~{to}행동",
-      "Reaction": "반응",
+      "Reaction": "반응 행동",
       "Free": "자유 행동",
       "CantripRank": "캔트립 {rank}",
       "FocusRank": "포커스 {rank}",
       "RitualRank": "의식 {rank}",
-      "SpellRank": "주문 {rank}랭크",
+      "SpellRank": "주문 {rank}등급",
       "Level": "레벨 {level}",
       "Range": "사거리",
       "Targets": "대상",
@@ -911,8 +951,8 @@
         "Filter": "이름으로 찾기…",
         "Strikes": "공격",
         "Skills": "기술 굴림",
-        "Actions": "액션 (자주 쓰는 순)",
-        "Hint": "아이템·주문·피트·매크로는 시트나 매크로 목록에서 끌어다 놓습니다.",
+        "Actions": "행동 (자주 쓰는 순)",
+        "Hint": "아이템·주문·재주·매크로는 시트나 매크로 목록에서 끌어다 놓습니다.",
         "Title": "슬롯에 추가 — {name}"
       },
       "Editors": {
@@ -1016,7 +1056,7 @@
       "Title": "굴림 요청",
       "SecretTag": "비밀",
       "SecretLabel": "비밀",
-      "PickLore": "시트의 지식 선택…",
+      "PickLore": "시트의 로어 선택…",
       "DefaultDc": "기본 DC",
       "RowDcTip": "이 굴림만의 DC (비우면 아래 기본 DC)",
       "BasicSave": "기본 내성",
@@ -1026,24 +1066,24 @@
       "Tab": {
         "Saves": "내성 굴림",
         "Skills": "기술 · 지각",
-        "Lore": "지식"
+        "Lore": "로어"
       },
       "PickAria": "요청할 굴림",
       "Add": "추가",
-      "LoreName": "지식 이름 직접 입력",
-      "LorePlaceholder": "예: 선원 지식, Sailing Lore",
+      "LoreName": "로어 이름 직접 입력",
+      "LorePlaceholder": "예: 항해 로어, Sailing Lore",
       "LoreHint": "시트에서 선택하거나 이름을 직접 입력하세요.",
       "None": "없음",
       "Level": "레벨",
       "LevelDc": "레벨 DC 넣기",
       "PartyLevel": "파티",
-      "OwnLores": "{name}의 지식",
-      "PartyLores": "파티 지식",
+      "OwnLores": "{name}의 로어",
+      "PartyLores": "파티 로어",
       "Note": "설명 (선택)",
       "MacroName": "매크로 이름 (선택)",
       "SaveMacro": "매크로로 저장",
       "Send": "보내기",
-      "NeedLore": "지식을 선택하거나 이름을 입력하세요.",
+      "NeedLore": "로어를 선택하거나 이름을 입력하세요.",
       "NeedCheck": "굴림을 하나 이상 추가하세요.",
       "Sent": "굴림 요청을 보냈습니다.",
       "To": "대상: {names}",
@@ -1052,7 +1092,7 @@
       "SentTo": "굴림 요청을 보냈습니다: {names}",
       "MacroMade": "매크로 \"{name}\"을 만들었습니다.",
       "MacroMadePlaced": "매크로 \"{name}\"을 만들었습니다 — GM 팔레트에 넣었습니다.",
-      "LoreEaseTip": "지식은 더 쉽게 (GM 코어): 해당하는 지식 −2, 구체적이면 −5, 딱 맞으면 −10"
+      "LoreEaseTip": "로어는 더 쉽게 (GM 코어): 해당하는 로어 −2, 구체적이면 −5, 딱 맞으면 −10"
     },
     "Palette": {
       "CondHelp": "클릭 +1 · 우클릭 −1",
@@ -1087,19 +1127,19 @@
       "State": {
         "Used": "✔ <b>{choice}</b> 사용",
         "Skipped": "✖ 반응하지 않음",
-        "Spent": "— 남은 리액션 없음",
+        "Spent": "— 남은 반응 행동 없음",
         "Expired": "— 턴이 지나감",
         "Reserved": "⏳ <b>{choice}</b> 준비됨"
       },
-      "Budget": "리액션 {left}/{max}",
-      "Opportunity": "반응 기회",
+      "Budget": "반응 행동 {left}/{max}",
+      "Opportunity": "반응 행동 기회",
       "Pending": "대기 {n}",
       "TurnTitle": {
         "Round": "{round}라운드",
         "Turn": "{name}의 턴"
       },
-      "UsedMsg": "<b>{token}</b>이(가) 반응 <b>{reaction}</b>을(를) 사용했습니다.",
-      "NoMelee": "반응으로 휘두를 근접 무기가 없습니다.",
+      "UsedMsg": "<b>{token}</b>이(가) 반응 행동 <b>{reaction}</b>을(를) 사용했습니다.",
+      "NoMelee": "반응 행동으로 휘두를 근접 무기가 없습니다.",
       "StrikeTitle": "반응 공격 — 무기 선택",
       "StrikeQuestion": "어떤 무기로 공격할까요?",
       "Declined": "{name}: 반응하지 않음",
@@ -1107,8 +1147,8 @@
       "PreDetailRoll": "{source} → {target} · 굴림 {n}",
       "Reserve": {
         "Msg": "<b>{token}</b>: <b>{reaction}</b> 준비",
-        "Unused": "<b>{token}</b>: <b>{reaction}</b> — 피해 없음, 리액션 유지",
-        "Lapsed": "<b>{token}</b>: <b>{reaction}</b> — 쓰이지 않음, 리액션 유지",
+        "Unused": "<b>{token}</b>: <b>{reaction}</b> — 피해 없음, 반응 행동 유지",
+        "Lapsed": "<b>{token}</b>: <b>{reaction}</b> — 쓰이지 않음, 반응 행동 유지",
         "Resist": "저항 {n}",
         "Redirect": "{name}이(가) 대신 받음"
       },
@@ -1119,9 +1159,9 @@
         "NoShield": "<b>{reaction}</b>: 방패를 쓸 수 없음 (들지 않음·파손)",
         "Nothing": "<b>{reaction}</b>: 되돌릴 피해 없음",
         "Dying": "빈사 등 상태는 직접 정리하세요",
-        "Failed": "반응 처리 중 오류 — 피해를 직접 확인하세요."
+        "Failed": "반응 행동 처리 중 오류 — 피해를 직접 확인하세요."
       },
-      "NoPermission": "이 캐릭터의 반응 설정을 바꿀 권한이 없습니다.",
+      "NoPermission": "이 캐릭터의 반응 행동 설정을 바꿀 권한이 없습니다.",
       "Config": {
         "Auto": "자동 인식",
         "Notify": "알림",
@@ -1129,15 +1169,15 @@
         "Reach": "간격",
         "Feet": "피트",
         "Strike": "사용하면 공격 굴림",
-        "Title": "반응 설정 — {name}",
+        "Title": "반응 행동 설정 — {name}",
         "Who": "누구에게 물어볼까요?",
         "WhoHint": "아무도 고르지 않으면 할당된 플레이어와 GM에게만 묻습니다.",
-        "Extra": "라운드당 추가 리액션",
+        "Extra": "라운드당 추가 반응 행동",
         "ExtraSuffix": "개 (전투 반사신경 등)",
-        "PerReaction": "반응별 조건",
-        "PerHint": "인식된 반응은 기본 조건이 채워집니다(Ctrl+클릭으로 트리거 여럿).",
-        "None": "이 캐릭터에게는 반응(리액션) 능력이 없습니다.",
-        "Saved": "반응 설정을 저장했습니다.",
+        "PerReaction": "반응 행동별 조건",
+        "PerHint": "인식된 반응 행동은 기본 조건이 채워집니다(Ctrl+클릭으로 트리거 여럿).",
+        "None": "이 캐릭터에게는 반응 행동 능력이 없습니다.",
+        "Saved": "반응 행동 설정을 저장했습니다.",
         "Contingency": "컨틴전시 준비"
       }
     },
@@ -1151,12 +1191,12 @@
       "Step1": "컨틴전시",
       "Step2": "조건 (트리거)",
       "Step3": "그러면 — 동반 주문",
-      "RankN": "{n}랭크",
+      "RankN": "{n}등급",
       "SpendSlot": "슬롯 소모",
-      "SpendFocus": "집중력 소모",
+      "SpendFocus": "포커스 포인트 소모",
       "Cantrip": "캔트립",
-      "CapHint": "동반 주문은 {cap}랭크 이하, 3행동 이하인 주문입니다.",
-      "NoSlot": "쓸 수 있는 7랭크 이상 슬롯(또는 준비한 컨틴전시)이 없습니다. 슬롯은 직접 처리해 주세요.",
+      "CapHint": "동반 주문은 {cap}등급 이하, 3행동 이하인 주문입니다.",
+      "NoSlot": "쓸 수 있는 7등급 이상 슬롯(또는 준비한 컨틴전시)이 없습니다. 슬롯은 직접 처리해 주세요.",
       "KwIf": "만약",
       "KwOr": "또는",
       "AddOr": "또는 — 조건 추가",
@@ -1166,7 +1206,7 @@
       "CustomPlaceholder": "예: 문이 열리면, 누가 내 이름을 부르면",
       "Untracked": "직접 입력 — 자동으로 감시하지 않음",
       "RuleHint": "목록의 조건은 자동 감지되고, 직접 입력한 조건은 '지금 발동'으로 씁니다.",
-      "NoCompanion": "고를 수 있는 동반 주문이 없습니다 ({cap}랭크 이하 · 3행동 이하 · 오늘 쓸 수 있는 주문).",
+      "NoCompanion": "고를 수 있는 동반 주문이 없습니다 ({cap}등급 이하 · 3행동 이하 · 오늘 쓸 수 있는 주문).",
       "OnSelf": "— 나에게만",
       "Or": " 또는 ",
       "Skip": "오늘은 안 함",
@@ -1176,7 +1216,7 @@
       "NotSpent": "{what}: 쓸 슬롯이 없어 소모하지 못했습니다 — 시트에서 직접 처리하세요.",
       "ItemName": "컨틴전시: {spell}",
       "Trigger": "트리거",
-      "ItemFoot": "컨틴전시 ({rank}랭크) · 다음 일일 준비까지 · 다시 걸면 이전 것은 사라집니다",
+      "ItemFoot": "컨틴전시 ({rank}등급) · 다음 일일 준비까지 · 다시 걸면 이전 것은 사라집니다",
       "Ready": "{name}의 컨틴전시 준비 완료",
       "FireNow": "지금 발동",
       "Done": "{name}의 컨틴전시를 걸었습니다.",
@@ -1190,7 +1230,7 @@
         "hp-low": "내 HP가 일정 % 이하가 될 때",
         "condition": "내가 상태이상에 걸릴 때",
         "save": "내가 내성 굴림을 할 때",
-        "crit-fail": "나를 노린 공격이 치명적 실패할 때",
+        "crit-fail": "나를 노린 공격이 대실패할 때",
         "ally-damaged": "근처 아군이 피해를 받을 때",
         "custom": "직접 입력"
       },
@@ -1203,7 +1243,7 @@
         "hp-low": "내 HP가 {pct}% 이하로 떨어질 때",
         "condition": "내가 {condition} 상태가 될 때",
         "save": "내가 내성 굴림을 할 때",
-        "crit-fail": "나를 노린 공격이 치명적 실패할 때",
+        "crit-fail": "나를 노린 공격이 대실패할 때",
         "ally-damaged": "내 {range}피트 안의 아군이 피해를 받을 때"
       }
     },
@@ -1222,6 +1262,7 @@
       "GroupHelp": "클릭할 때마다 다음 개체로 이동",
       "Initiative": "우선권 {n}",
       "Dead": "쓰러짐",
+      "Recovery": "회복 체크 굴리기 (빈사 {n})",
       "Down": "의식 불명",
       "EndHelp": "클릭: 턴 종료 · Shift+클릭: 토큰 보기",
       "GmHelp": "우클릭: 우선권 조정",
@@ -1251,7 +1292,7 @@
       "Faces": "내 초상화 표정",
       "Request": "굴림 요청 · 매크로 만들기",
       "Palette": "GM 팔레트 켜기/끄기",
-      "Reactions": "반응(리액션) 설정 — 선택한 캐릭터",
+      "Reactions": "반응 행동 설정 — 선택한 캐릭터",
       "Whisper": "귓속말 창",
       "Notes": "공유 노트 창",
       "Voice": "디스코드 음성 연동",
@@ -1375,7 +1416,7 @@
         "Empty": "(내용 없음)",
         "None": "주고받은 귓속말이 없습니다.",
         "Placeholder": "{name}에게 귓속말... (Enter로 전송)",
-        "PickHint": "탭에서 상대를 고르면 바로 귓속말을 보낼 수 있습니다."
+        "PickHint": "탭에서 상대를 고르면 바로 귓속말을 보낼 수 있습니다. Ctrl+클릭으로 여러 명을 함께 고릅니다."
       },
       "Notes": {
         "Title": "노트 (공유)",
@@ -1751,7 +1792,7 @@
       "EndCard": "엄폐 해제",
       "EndsRounds": "{n}라운드 뒤, 내 턴이 시작될 때 끝납니다.",
       "EndsMove": "자리를 옮기면 끝납니다.",
-      "EndsAttack": "공격 특성이 있는 행동(타격·주문 공격·붙잡기·넘어뜨리기 등)을 하면 끝납니다.",
+      "EndsAttack": "공격 특성이 있는 행동(공격·주문 공격·붙잡기·넘어뜨리기 등)을 하면 끝납니다.",
       "EndsManual": "직접 끝내려면 엄폐 메뉴의 '엄폐 해제'.",
       "EndedMove": "{name}: 자리를 옮겨서 엄폐가 끝났습니다.",
       "EndedAttack": "{name}: 공격 행동을 해서 엄폐가 끝났습니다.",
@@ -1791,7 +1832,7 @@
       "Wait": "남은 사람: {names}",
       "Progress": "합계 {total} / 목표 {target}",
       "Rerolled": "재굴림 반영",
-      "RerolledHero": "재굴림 반영(영웅 점수)",
+      "RerolledHero": "재굴림 반영(영웅 포인트)",
       "Degree": {
         "criticalFailure": "대실패",
         "failure": "실패",
@@ -1819,10 +1860,10 @@
         "NoGm": "접속한 GM이 없어 기록할 수 없습니다.",
         "RerollNoGm": "GM이 접속해 있어야 재굴림 결과가 반영됩니다.",
         "RerollDone": "이미 다시 굴렸습니다.",
-        "NoHeroPoint": "영웅 점수가 없습니다.",
+        "NoHeroPoint": "영웅 포인트가 없습니다.",
         "RerollFortune": "다시 굴릴 수 없는 굴림입니다."
       },
-      "Reroll": "영웅 점수로 다시 굴리기",
+      "Reroll": "영웅 포인트로 다시 굴리기",
       "First": "처음 굴림"
     },
     "Recall": {

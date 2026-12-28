@@ -98,6 +98,14 @@
         "Name": "Tidy chat portraits (round tokens for NPCs)",
         "Hint": "Shows token-ring NPCs as round tokens, like on the map."
       },
+      "spellstrikeTracker": {
+        "Name": "Spellstrike spent marker (magus)",
+        "Hint": "Posting Spellstrike adds a spent effect; casting a focus spell removes it."
+      },
+      "timedCondition": {
+        "Name": "Spell cards: 'Timed condition' button",
+        "Hint": "Puts a condition with a duration on the targets from a spell card (GM)."
+      },
       "bulkDamage": {
         "Name": "Damage card: “Apply all” button (PF2e Toolbelt)",
         "Hint": "Applies damage to all Toolbelt targets by save result (GM)."
@@ -545,13 +553,45 @@
       "xpExceptionsMenu": {
         "Name": "XP exceptions",
         "Label": "XP exceptions",
-        "Hint": "Actions that give no basic-action XP, and how many Strikes are part of an action."
+        "Hint": "Actions that give no basic-action XP, and how many attacks are part of an action."
       }
     },
     "Lore": {
       "BadName": "Enter a valid Lore name.",
       "NoCheck": "Couldn't find this character's Lore check. Check the Lore entries on the sheet.",
       "RollFailed": "The Lore roll failed. Check it on the sheet."
+    },
+    "Spellstrike": {
+      "Spent": "Spellstrike spent (recharge needed)",
+      "Desc": "Spellstrike was used. Recharge it with 1 action or by casting a focus spell.",
+      "Recharge": "Recharge Spellstrike",
+      "Recharged": "{name}: Spellstrike recharged",
+      "Ready": "{name}: Spellstrike is already available."
+    },
+    "Timed": {
+      "Title": "Timed condition",
+      "Button": "Apply timed condition",
+      "Condition": "Condition · value",
+      "Others": "Other conditions",
+      "Duration": "Duration",
+      "Apply": "Apply",
+      "Cancel": "Cancel",
+      "NoTargets": "Target or select a token first.",
+      "Done": "Applied to {n}.",
+      "None": "(no condition)",
+      "Persistent": "Persistent damage",
+      "Resave": "Save at end of each turn",
+      "ResaveCard": "Turn ended. Roll the save.",
+      "End": "End effect",
+      "Ended": "Ended",
+      "BadFormula": "Check the persistent damage formula (e.g. 2d6).",
+      "Unit": {
+        "rounds": "rounds",
+        "minutes": "minutes",
+        "hours": "hours",
+        "days": "days",
+        "unlimited": "unlimited"
+      }
     },
     "Bulk": {
       "Heal": "Heal",
@@ -654,10 +694,10 @@
         "Empty": "No exceptions yet.",
         "Card": "Card XP",
         "CardTip": "Off: this action's card gives no basic-action XP.",
-        "Strikes": "Strikes in it",
-        "StrikesTip": "The next N Strikes of that PC in the same turn give no basic-action XP (critical and kill XP stay).",
+        "Strikes": "Attacks in it",
+        "StrikesTip": "The next N rolls with the attack trait in the same turn (Strike, spell attack, Grapple…) give no basic-action XP (critical and kill XP stay).",
         "Remove": "Take off the list",
-        "Note": "The number of Strikes is a guess from the text. Correct it if it is wrong.",
+        "Note": "The number of attacks is a guess from the text and the attack trait. Correct it if it is wrong.",
         "NotItem": "Only items (actions, feats) can be dropped here."
       },
       "Why": {
@@ -1222,6 +1262,7 @@
       "GroupHelp": "Each click moves to the next one",
       "Initiative": "Initiative {n}",
       "Dead": "Defeated",
+      "Recovery": "Roll recovery check (dying {n})",
       "Down": "Unconscious",
       "EndHelp": "Click: end turn · Shift+click: look at the token",
       "GmHelp": "Right-click: adjust initiative",
@@ -1375,7 +1416,7 @@
         "Empty": "(no text)",
         "None": "No whispers yet.",
         "Placeholder": "Whisper to {name}… (Enter to send)",
-        "PickHint": "Pick someone's tab to whisper them right away."
+        "PickHint": "Pick someone's tab to whisper them right away. Ctrl+click to pick several."
       },
       "Notes": {
         "Title": "Notes (shared)",

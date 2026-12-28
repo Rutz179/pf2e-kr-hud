@@ -299,3 +299,10 @@ body.pkh-chat-fold .chat-message.pkh-fold.pkh-fold-open > .pkh-fold-line { margi
   display: grid; place-items: center; line-height: 1; font-size: 0.75rem; cursor: pointer;
 }
 .pkh-fold-line button:focus-visible { outline: 2px solid var(--color-border-highlight, #ff6400); outline-offset: 1px; }
+.pkh-timed-btn { margin-top: 3px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pkh-timed .who { margin: 0 0 6px; font-weight: 700; }
+.pkh-timed input[type="number"] { flex: 0 0 4.5em; text-align: center; }
+.pkh-timed input[type="text"] { flex: 0 0 6em; }
+.pkh-timed label input[type="checkbox"] { vertical-align: middle; margin: 0 4px 0 0; }
+.pkh-resave p { margin: 0 0 4px; }
+.pkh-spellstrike-btn { margin-top: 3px; display: flex; align-items: center; justify-content: center; gap: 6px; }

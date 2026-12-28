@@ -428,6 +428,10 @@ export class TurnTracker {
     frame.append(img, li._init, li._count, li._end);
     li._img = img;
     li._name = Object.assign(document.createElement("span"), { className: "name" });
+    li._rec = Object.assign(document.createElement("button"), { type: "button", className: "rec", hidden: true });
+    li._rec.dataset.act = "recovery";
+    li._rec.innerHTML = `<i class="fa-solid fa-heart-pulse"></i>`;
+    frame.append(li._rec);
     li.append(frame, li._name);
     this.nodes.set(id, li);
     return li;
@@ -473,6 +477,10 @@ export class TurnTracker {
     li._count.textContent = members.length > 1 ? `×${members.length}` : "";
     li._name.textContent = name;   // shown only on hover (see CSS)
     li._members = members.map(m => m.id);
+    const dying = members.length > 1 ? 0 : Number(c.actor?.attributes?.dying?.value ?? 0);
+    const rec = dying > 0 && c.actor.isOwner && typeof c.actor.rollRecovery === "function";
+    li._rec.hidden = !rec;
+    if (rec) { li._rec.dataset.tooltip = t("Turns.Recovery", { n: dying }); li._rec.setAttribute("aria-label", t("Turns.Recovery", { n: dying })); }
   }
 
   _renderControls(combat) {
@@ -525,6 +533,7 @@ export class TurnTracker {
 
     switch (act) {
       case "roll-one": return c?.isOwner ? combat.rollInitiative([c.id]) : null;
+      case "recovery": return c?.actor?.isOwner ? c.actor.rollRecovery(ev) : null;
       // No roll dialog: PF2e passes skipDialog on to each actor's initiative roll.
       case "roll-all": return game.user.isGM ? combat.rollAll({ skipDialog: true }) : null;
       case "roll-npc": return game.user.isGM ? combat.rollNPC({ skipDialog: true }) : null;
@@ -757,6 +766,7 @@ export function initTurnTracker() {
   for (const hook of ["createItem", "deleteItem", "createActiveEffect", "deleteActiveEffect"]) {
     Hooks.on(hook, doc => { if (inCombat(doc.parent)) redraw(); });
   }
+  Hooks.on("updateItem", item => { if (item.slug === "dying" && inCombat(item.parent)) redraw(); });
 
   // Healed back above 0 HP: the dead mark comes off (GM side). PF2e means to do this itself, but healing through its
   // damage buttons starts two clean-ups at once that each flip the "dead" status, so it often ends up back on.

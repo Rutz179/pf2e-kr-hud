@@ -144,3 +144,9 @@ li.turn.ghost .name, li.turn.ghost .end-hint { display: none; }
 #pkh-init-pop .row.value input { flex: 1; min-width: 0; width: 70px; height: 28px; text-align: center; font-size: var(--font-size-15, 15px); font-weight: 700;
   background: #120f0b; color: #fff; border: 1px solid #6b5a2f; border-radius: 6px; }
 #pkh-init-pop .row.value button { padding: 0 7px; }
+#pkh-turns li.turn .rec { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.1em; height: 2.1em; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #ffb3b3; background: #b3261e; color: #fff; font-size: 1em; line-height: 1; cursor: pointer; box-shadow: 0 0 8px rgba(255, 60, 60, 0.8); animation: pkh-rec 1.2s ease-in-out infinite; }
+#pkh-turns li.turn .rec[hidden] { display: none; }
+#pkh-turns li.turn .rec:hover { background: #d93025; }
+@keyframes pkh-rec { 50% { box-shadow: 0 0 14px rgba(255, 90, 90, 1); transform: translate(-50%, -50%) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { #pkh-turns li.turn .rec { animation: none; } }
